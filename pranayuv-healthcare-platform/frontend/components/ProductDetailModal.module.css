@@ -1,0 +1,6 @@
+.header{display:flex;justify-content:space-between;align-items:center}
+.title{margin:6px 0 0 0;font-size:20px}
+.price{text-align:right;font-size:18px;font-weight:800;color:var(--color-accent)}
+.description{white-space:pre-wrap;color:#294956}
+.actions{display:flex;margin-top:10px;justify-content:space-between}
+.cta{display:flex;gap:8px}

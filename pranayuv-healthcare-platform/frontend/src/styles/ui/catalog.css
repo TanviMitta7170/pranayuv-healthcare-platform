@@ -1,0 +1,10 @@
+.catalog-logo{width:48px;height:48px;border-radius:12px;background:linear-gradient(180deg,#e6f2fb,#f3fbff);display:flex;align-items:center;justify-content:center}
+.catalog-meta{margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
+.product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+
+@media (max-width: var(--bp-laptop)){
+  .product-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width: var(--bp-tablet)){
+  .product-grid{grid-template-columns:1fr}
+}

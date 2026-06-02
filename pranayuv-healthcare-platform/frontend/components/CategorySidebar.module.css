@@ -1,0 +1,6 @@
+.sidebar{position:relative}
+.box{position:sticky;top:24px;background:linear-gradient(180deg,rgba(255,255,255,0.7),rgba(255,255,255,0.6));border-radius:var(--radius-md);padding:16px;box-shadow:var(--shadow-md);border:1px solid rgba(255,255,255,0.6)}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.item{display:flex;justify-content:space-between;align-items:center;padding:10px;border-radius:10px;cursor:pointer;color:var(--color-accent)}
+.itemHover{background:rgba(11,59,90,0.04)}
+.active{background:linear-gradient(90deg,#eaf6ff,#f5fbff);font-weight:700}
