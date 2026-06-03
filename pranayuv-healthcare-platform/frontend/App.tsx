@@ -15,7 +15,6 @@ const Services = lazy(() => import('./pages/Services'));
 const Products = lazy(() => import('./pages/Products'));
 const ProductDetail = lazy(() => import('./pages/ProductDetail'));
 const CatalogPage = lazy(() => import('./components/Catalog'));
-const Blog = lazy(() => import('./pages/Blog'));
 const Career = lazy(() => import('./pages/Career'));
 const Contact = lazy(() => import('./pages/Contact'));
 
@@ -38,7 +37,6 @@ const App: React.FC = () => {
                   <Route path="/services" element={<Services />} />
                   <Route path="/products" element={<Products />} />
                   <Route path="/products/:id" element={<ProductDetail />} />
-                  <Route path="/blog" element={<Blog />} />
                   <Route path="/career" element={<Career />} />
                   <Route path="/contact" element={<Contact />} />
                   <Route path="*" element={<Home />} /> {/* 404 fallback */}

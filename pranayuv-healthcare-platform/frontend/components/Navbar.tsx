@@ -56,7 +56,6 @@ const Navbar: React.FC = () => {
     { name: 'About', path: '/about' },
     { name: 'Services', path: '/services' },
     { name: 'Products', path: '/products' },
-    { name: 'Blog', path: '/blog' },
     { name: 'Career', path: '/career' },
     { name: 'Contact', path: '/contact' },
   ];
