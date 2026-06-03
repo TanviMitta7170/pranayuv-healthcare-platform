@@ -6,6 +6,8 @@ import Products from '../components/Products';
 import Updates from '../components/Updates';
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import BMICalculator from '../components/BMICalculator';
+import Partners from '../components/Partners';
 
 const Home: React.FC = () => {
   const containerVariants = {
@@ -44,6 +46,11 @@ const Home: React.FC = () => {
       {/* Features Section */}
       <motion.div variants={itemVariants}>
         <Features />
+      </motion.div>
+
+      {/* BMI Calculator Section */}
+      <motion.div variants={itemVariants}>
+        <BMICalculator />
       </motion.div>
 
       {/* Products Section */}
@@ -128,6 +135,11 @@ const Home: React.FC = () => {
       {/* Updates Section */}
       <motion.div variants={itemVariants}>
         <Updates />
+      </motion.div>
+
+      {/* Partners - Incubated At & Certified With */}
+      <motion.div variants={itemVariants}>
+        <Partners />
       </motion.div>
 
       {/* Statistics Section */}
