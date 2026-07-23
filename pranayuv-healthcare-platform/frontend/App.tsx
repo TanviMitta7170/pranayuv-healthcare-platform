@@ -17,11 +17,15 @@ const ProductDetail = lazy(() => import('./pages/ProductDetail'));
 const CatalogPage = lazy(() => import('./components/Catalog'));
 const Career = lazy(() => import('./pages/Career'));
 const Contact = lazy(() => import('./pages/Contact'));
+const UpdatesPage = lazy(() => import('./pages/UpdatesPage'));
+const BecomeADealerPage = lazy(() => import('./pages/BecomeADealer'));
+const PartnerWithUsPage = lazy(() => import('./pages/PartnerWithUs'));
+const ScheduleConsultation = lazy(() => import('./pages/ScheduleConsultation'));
 
 const App: React.FC = () => {
   return (
     <Router>
-      <div className="min-h-screen selection:bg-blue-100 selection:text-blue-700">
+      <div className="min-h-screen selection:bg-teal-100 selection:text-teal-600">
         <Navbar />
         
         <ScrollToTop />
@@ -39,6 +43,10 @@ const App: React.FC = () => {
                   <Route path="/products/:id" element={<ProductDetail />} />
                   <Route path="/career" element={<Career />} />
                   <Route path="/contact" element={<Contact />} />
+                  <Route path="/updates" element={<UpdatesPage />} />
+                  <Route path="/become-a-dealer" element={<BecomeADealerPage />} />
+                  <Route path="/partner-with-us" element={<PartnerWithUsPage />} />
+                  <Route path="/schedule-consultation" element={<ScheduleConsultation />} />
                   <Route path="*" element={<Home />} /> {/* 404 fallback */}
                 </Routes>
               </PageLayout>

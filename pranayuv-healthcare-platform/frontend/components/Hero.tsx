@@ -24,7 +24,7 @@ const Hero: React.FC = () => {
     <section className="relative pt-14 pb-24 lg:pt-20 lg:pb-32 overflow-hidden bg-slate-50">
       {/* Immersive Background Elements */}
       <div className="absolute top-0 left-0 w-full h-full pointer-events-none">
-        <div className="absolute top-[-10%] right-[-10%] w-[50%] h-[50%] bg-blue-100/40 rounded-full blur-[120px] animate-pulse"></div>
+        <div className="absolute top-[-10%] right-[-10%] w-[50%] h-[50%] bg-teal-100/40 rounded-full blur-[120px] animate-pulse"></div>
         <div className="absolute bottom-[-10%] left-[-10%] w-[50%] h-[50%] bg-teal-50/50 rounded-full blur-[120px]" style={{ animationDelay: '3s' }}></div>
       </div>
 
@@ -40,7 +40,7 @@ const Hero: React.FC = () => {
             </div>
 
             <h1 className="text-6xl lg:text-8xl font-black text-slate-900 leading-[0.9] mb-8 tracking-tight" 
-                dangerouslySetInnerHTML={{ __html: title.replace('Evolution', '<span class="text-blue-600">Evolution</span>') }}>
+                dangerouslySetInnerHTML={{ __html: title.replace('Evolution', '<span class="text-teal-500">Evolution</span>') }}>
             </h1>
             
             <p className="text-xl text-slate-600 mb-10 max-w-xl mx-auto lg:mx-0 leading-relaxed">
@@ -48,7 +48,7 @@ const Hero: React.FC = () => {
             </p>
             
             <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
-              <a href="#contact" className="w-full sm:w-auto px-10 py-5 bg-blue-600 text-white rounded-2xl font-bold shadow-2xl shadow-blue-500/30 hover:bg-blue-700 hover:-translate-y-1 transition-all flex items-center justify-center gap-3 group">
+              <a href="#contact" className="w-full sm:w-auto px-10 py-5 bg-teal-500 text-white rounded-2xl font-bold shadow-2xl shadow-teal-400/30 hover:bg-teal-600 hover:-translate-y-1 transition-all flex items-center justify-center gap-3 group">
                 Get Early Access
                 <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
               </a>
@@ -62,8 +62,8 @@ const Hero: React.FC = () => {
           <div className="lg:w-7/12 relative h-[500px] lg:h-[650px] w-full flex items-center justify-center">
             <div className="relative w-full h-full flex items-center justify-center">
               {/* Rotating Concentric Orbits */}
-              <div className="absolute w-[300px] h-[300px] lg:w-[450px] lg:h-[450px] border border-blue-100 rounded-full animate-[spin_15s_linear_infinite]">
-                <div className="absolute -top-2 left-1/2 w-4 h-4 bg-blue-500 rounded-full shadow-[0_0_15px_#3b82f6]"></div>
+              <div className="absolute w-[300px] h-[300px] lg:w-[450px] lg:h-[450px] border border-teal-100 rounded-full animate-[spin_15s_linear_infinite]">
+                <div className="absolute -top-2 left-1/2 w-4 h-4 bg-teal-400 rounded-full shadow-[0_0_15px_#3b82f6]"></div>
               </div>
               <div className="absolute w-[220px] h-[220px] lg:w-[320px] lg:h-[320px] border border-dashed border-slate-200 rounded-full animate-[spin_10s_linear_infinite_reverse]">
                 <div className="absolute -bottom-1 left-1/2 w-3 h-3 bg-teal-400 rounded-full shadow-[0_0_15px_#2dd4bf]"></div>
@@ -71,10 +71,10 @@ const Hero: React.FC = () => {
 
               {/* Central Core Node */}
               <div className="relative z-20 w-32 h-32 lg:w-48 lg:h-48 bg-white rounded-[2.5rem] shadow-2xl flex items-center justify-center border border-slate-50 group overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-br from-blue-500 to-blue-700 opacity-0 group-hover:opacity-10 transition-opacity"></div>
+                <div className="absolute inset-0 bg-gradient-to-br from-teal-400 to-teal-600 opacity-0 group-hover:opacity-10 transition-opacity"></div>
                 <div className="flex flex-col items-center">
-                  <div className="w-16 h-16 bg-blue-50 rounded-2xl flex items-center justify-center mb-2 animate-pulse">
-                    <Heart className="w-8 h-8 text-blue-600 fill-blue-600/10" />
+                  <div className="w-16 h-16 bg-teal-50 rounded-2xl flex items-center justify-center mb-2 animate-pulse">
+                    <Heart className="w-8 h-8 text-teal-500 fill-teal-500/10" />
                   </div>
                   <span className="text-xs font-bold text-slate-400 uppercase tracking-widest">Core-AI</span>
                 </div>
@@ -104,14 +104,14 @@ const Hero: React.FC = () => {
               <div className="absolute bottom-20 left-4 lg:left-10 z-30 animate-float" style={{ animationDelay: '1s' }}>
                 <div className="bg-white/80 backdrop-blur-md p-5 rounded-3xl shadow-xl border border-white/50 w-44">
                   <div className="flex items-center justify-between mb-3">
-                    <div className="p-2 bg-blue-50 text-blue-600 rounded-lg"><Zap className="w-4 h-4" /></div>
+                    <div className="p-2 bg-teal-50 text-teal-500 rounded-lg"><Zap className="w-4 h-4" /></div>
                     <Fingerprint className="w-4 h-4 text-slate-300" />
                   </div>
                   <div className="mb-1">
                     <span className="text-2xl font-black text-slate-900">Optimal</span>
                   </div>
                   <div className="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
-                    <div className="bg-blue-600 h-full w-[85%] rounded-full animate-progress"></div>
+                    <div className="bg-teal-500 h-full w-[85%] rounded-full animate-progress"></div>
                   </div>
                   <p className="text-[10px] text-slate-400 mt-2 font-bold uppercase tracking-tighter">System Energy Index</p>
                 </div>
@@ -119,7 +119,7 @@ const Hero: React.FC = () => {
 
               <div className="absolute top-1/2 -right-4 lg:right-0 transform -translate-y-1/2 z-30 animate-float" style={{ animationDelay: '2s' }}>
                 <div className="bg-slate-900 p-4 rounded-2xl shadow-2xl flex items-center gap-4 text-white min-w-[200px]">
-                  <div className="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center animate-bounce">
+                  <div className="w-10 h-10 bg-teal-500 rounded-xl flex items-center justify-center animate-bounce">
                     <Bell className="w-5 h-5" />
                   </div>
                   <div>

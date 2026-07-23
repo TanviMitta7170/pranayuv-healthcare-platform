@@ -17,9 +17,9 @@ const getBMIResult = (bmi: number): BMIResult => {
   if (bmi < 18.5) return {
     bmi,
     category: 'Underweight',
-    color: 'text-blue-600',
-    bgColor: 'bg-blue-50',
-    borderColor: 'border-blue-200',
+    color: 'text-teal-500',
+    bgColor: 'bg-teal-50',
+    borderColor: 'border-teal-200',
     description: 'Your BMI indicates you are underweight. Focus on nutrient-dense foods to reach a healthy weight.',
     foods: ['Nuts & nut butters', 'Avocados', 'Whole grains (rice, oats)', 'Lean proteins (chicken, eggs, fish)', 'Dairy (milk, cheese, yogurt)', 'Legumes (lentils, chickpeas)', 'Healthy oils (olive oil, coconut oil)'],
     avoid: ['Skipping meals', 'Excessive caffeine', 'Empty calorie junk food'],
@@ -89,8 +89,8 @@ const BMICalculator: React.FC = () => {
   };
 
   return (
-    <section className="py-24 bg-gradient-to-br from-slate-50 via-blue-50/30 to-white relative overflow-hidden">
-      <div className="absolute top-0 right-0 w-96 h-96 bg-blue-100/40 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
+    <section className="py-24 bg-gradient-to-br from-slate-50 via-teal-50/30 to-white relative overflow-hidden">
+      <div className="absolute top-0 right-0 w-96 h-96 bg-teal-100/40 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
       <div className="absolute bottom-0 left-0 w-80 h-80 bg-green-100/30 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2" />
 
       <div className="max-w-5xl mx-auto px-6 relative z-10">
@@ -101,7 +101,7 @@ const BMICalculator: React.FC = () => {
           viewport={{ once: true }}
           className="text-center mb-12"
         >
-          <span className="inline-block px-4 py-1.5 bg-blue-100 text-blue-700 text-sm font-bold rounded-full uppercase tracking-widest mb-4">
+          <span className="inline-block px-4 py-1.5 bg-teal-100 text-teal-600 text-sm font-bold rounded-full uppercase tracking-widest mb-4">
             Health Tool
           </span>
           <h2 className="text-4xl md:text-5xl font-bold text-slate-900 mb-4">
@@ -127,7 +127,7 @@ const BMICalculator: React.FC = () => {
                 <button
                   key={u}
                   onClick={() => { setUnit(u); setResult(null); }}
-                  className={`flex-1 py-2.5 rounded-xl text-sm font-bold transition-all ${unit === u ? 'bg-white text-blue-600 shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}
+                  className={`flex-1 py-2.5 rounded-xl text-sm font-bold transition-all ${unit === u ? 'bg-white text-teal-500 shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}
                 >
                   {u === 'metric' ? 'Metric (cm / kg)' : 'Imperial (ft / lbs)'}
                 </button>
@@ -144,7 +144,7 @@ const BMICalculator: React.FC = () => {
                     value={height}
                     onChange={(e) => setHeight(e.target.value)}
                     placeholder="e.g. 170"
-                    className="w-full px-4 py-3.5 bg-slate-50 border border-slate-200 rounded-2xl text-slate-800 font-medium focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                    className="w-full px-4 py-3.5 bg-slate-50 border border-slate-200 rounded-2xl text-slate-800 font-medium focus:outline-none focus:ring-2 focus:ring-teal-400 focus:border-transparent transition-all"
                   />
                 </div>
               ) : (
@@ -156,14 +156,14 @@ const BMICalculator: React.FC = () => {
                       value={heightFt}
                       onChange={(e) => setHeightFt(e.target.value)}
                       placeholder="ft"
-                      className="w-1/2 px-4 py-3.5 bg-slate-50 border border-slate-200 rounded-2xl text-slate-800 font-medium focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all"
+                      className="w-1/2 px-4 py-3.5 bg-slate-50 border border-slate-200 rounded-2xl text-slate-800 font-medium focus:outline-none focus:ring-2 focus:ring-teal-400 transition-all"
                     />
                     <input
                       type="number"
                       value={heightIn}
                       onChange={(e) => setHeightIn(e.target.value)}
                       placeholder="in"
-                      className="w-1/2 px-4 py-3.5 bg-slate-50 border border-slate-200 rounded-2xl text-slate-800 font-medium focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all"
+                      className="w-1/2 px-4 py-3.5 bg-slate-50 border border-slate-200 rounded-2xl text-slate-800 font-medium focus:outline-none focus:ring-2 focus:ring-teal-400 transition-all"
                     />
                   </div>
                 </div>
@@ -178,7 +178,7 @@ const BMICalculator: React.FC = () => {
                   value={weight}
                   onChange={(e) => setWeight(e.target.value)}
                   placeholder={unit === 'metric' ? 'e.g. 70' : 'e.g. 154'}
-                  className="w-full px-4 py-3.5 bg-slate-50 border border-slate-200 rounded-2xl text-slate-800 font-medium focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                  className="w-full px-4 py-3.5 bg-slate-50 border border-slate-200 rounded-2xl text-slate-800 font-medium focus:outline-none focus:ring-2 focus:ring-teal-400 focus:border-transparent transition-all"
                 />
               </div>
             </div>
@@ -186,7 +186,7 @@ const BMICalculator: React.FC = () => {
             <button
               onClick={calculateBMI}
               disabled={calculating}
-              className="w-full py-4 bg-blue-600 hover:bg-blue-700 text-white font-black rounded-2xl transition-all shadow-lg shadow-blue-600/25 hover:-translate-y-0.5 hover:shadow-xl disabled:opacity-70 disabled:cursor-not-allowed text-lg"
+              className="w-full py-4 bg-teal-500 hover:bg-teal-600 text-white font-black rounded-2xl transition-all shadow-lg shadow-teal-500/25 hover:-translate-y-0.5 hover:shadow-xl disabled:opacity-70 disabled:cursor-not-allowed text-lg"
             >
               {calculating ? 'Calculating...' : 'Calculate BMI'}
             </button>
@@ -195,7 +195,7 @@ const BMICalculator: React.FC = () => {
             <div className="mt-8">
               <p className="text-xs font-bold text-slate-500 uppercase tracking-widest mb-3">BMI Scale</p>
               <div className="flex rounded-xl overflow-hidden h-3">
-                <div className="flex-1 bg-blue-400" />
+                <div className="flex-1 bg-teal-400" />
                 <div className="flex-1 bg-green-400" />
                 <div className="flex-1 bg-orange-400" />
                 <div className="flex-1 bg-red-400" />
@@ -225,8 +225,8 @@ const BMICalculator: React.FC = () => {
                   exit={{ opacity: 0 }}
                   className="h-full flex flex-col items-center justify-center bg-white rounded-3xl shadow-xl shadow-slate-200/60 p-8 border border-slate-100 text-center min-h-[400px]"
                 >
-                  <div className="w-16 h-16 bg-blue-50 rounded-2xl flex items-center justify-center mb-4">
-                    <svg className="w-8 h-8 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <div className="w-16 h-16 bg-teal-50 rounded-2xl flex items-center justify-center mb-4">
+                    <svg className="w-8 h-8 text-teal-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
                     </svg>
                   </div>

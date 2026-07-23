@@ -38,10 +38,12 @@ const secureFetch = async (url: string, options: RequestInit = {}) => {
         if (refreshResp.ok && refreshJson.accessToken) {
           // update token and retry original request once
           token = refreshJson.accessToken;
-          localStorage.setItem('accessToken', token);
-          (headers as any)['Authorization'] = `Bearer ${token}`;
-          const retryOptions: RequestInit = { ...options, headers };
-          response = await fetch(url, retryOptions);
+          if (token) {
+            localStorage.setItem('accessToken', token);
+            (headers as any)['Authorization'] = `Bearer ${token}`;
+            const retryOptions: RequestInit = { ...options, headers };
+            response = await fetch(url, retryOptions);
+          }
         } else {
           // refresh failed — clear tokens
           localStorage.removeItem('accessToken');

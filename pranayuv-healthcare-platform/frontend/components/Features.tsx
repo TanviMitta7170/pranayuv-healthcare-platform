@@ -21,11 +21,11 @@ const iconMap: Record<string, LucideIcon> = {
 };
 
 const FeatureCard: React.FC<FeatureCardProps> = ({ icon: Icon, title, description, color }) => (
-  <div className="group p-8 bg-white rounded-3xl border border-slate-100 hover:border-blue-100 shadow-sm hover:shadow-xl hover:shadow-blue-500/5 transition-all duration-300">
+  <div className="group p-8 bg-white rounded-3xl border border-slate-100 hover:border-teal-100 shadow-sm hover:shadow-xl hover:shadow-teal-400/5 transition-all duration-300">
     <div className={`w-14 h-14 ${color} rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform`}>
       <Icon className="w-7 h-7" />
     </div>
-    <h3 className="text-xl font-bold text-slate-900 mb-3 group-hover:text-blue-600 transition-colors">{title}</h3>
+    <h3 className="text-xl font-bold text-slate-900 mb-3 group-hover:text-teal-500 transition-colors">{title}</h3>
     <p className="text-slate-600 leading-relaxed text-sm">
       {description}
     </p>
@@ -37,7 +37,7 @@ const Features: React.FC = () => {
   const [loading, setLoading] = useState(true);
 
   const fallbackFeatures = [
-    { icon: UserPlus, title: "Patient-Centric", description: "Intuitive medical interfaces.", color: "bg-blue-50 text-blue-600" },
+    { icon: UserPlus, title: "Patient-Centric", description: "Intuitive medical interfaces.", color: "bg-teal-50 text-teal-500" },
     { icon: Cpu, title: "Smart Tech", description: "Advanced IoT solutions.", color: "bg-teal-50 text-teal-600" },
     { icon: HeartPulse, title: "Vitals", description: "Predictive bio-analytics.", color: "bg-red-50 text-red-600" }
   ];
@@ -49,7 +49,7 @@ const Features: React.FC = () => {
           icon: iconMap[item.imageUrl] || Microscope, // Use imageUrl field for icon name
           title: item.title,
           description: item.description,
-          color: "bg-blue-50 text-blue-600" // Default color
+          color: "bg-teal-50 text-teal-500" // Default color
         }));
         setFeatures(mapped);
       } else {
@@ -66,9 +66,9 @@ const Features: React.FC = () => {
     <section id="about" className="py-24 bg-white">
       <div className="max-w-7xl mx-auto px-6">
         <div className="text-center mb-20">
-          <h2 className="text-sm font-extrabold text-blue-600 uppercase tracking-[0.2em] mb-4">Our Core Values</h2>
+          <h2 className="text-sm font-extrabold text-teal-500 uppercase tracking-[0.2em] mb-4">Our Core Values</h2>
           <h3 className="text-4xl lg:text-5xl font-bold text-slate-900">Our Healthcare Solutions</h3>
-          <div className="w-24 h-1 bg-blue-600 mx-auto mt-6 rounded-full"></div>
+          <div className="w-24 h-1 bg-teal-500 mx-auto mt-6 rounded-full"></div>
           <p className="text-slate-600 mt-6 max-w-2xl mx-auto text-lg">
             Designed with care, built for impact. We provide end-to-end technology solutions for the modern medical ecosystem.
           </p>

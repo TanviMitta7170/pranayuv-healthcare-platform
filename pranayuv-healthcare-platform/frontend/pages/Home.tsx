@@ -4,6 +4,7 @@ import Hero from '../components/Hero';
 import Features from '../components/Features';
 import Products from '../components/Products';
 import Updates from '../components/Updates';
+import FeaturedProducts from '../components/FeaturedProducts';
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import BMICalculator from '../components/BMICalculator';
@@ -43,6 +44,11 @@ const Home: React.FC = () => {
         <Hero />
       </motion.div>
 
+      {/* REN360 + Ayuv Bed Section */}
+      <motion.div variants={itemVariants}>
+        <FeaturedProducts />
+      </motion.div>
+
       {/* Features Section */}
       <motion.div variants={itemVariants}>
         <Features />
@@ -61,7 +67,7 @@ const Home: React.FC = () => {
       {/* Call to Action Section */}
       <motion.section
         variants={itemVariants}
-        className="py-20 bg-gradient-to-br from-blue-600 via-blue-700 to-blue-800 relative overflow-hidden"
+        className="py-20 bg-gradient-to-br from-teal-500 via-teal-600 to-blue-800 relative overflow-hidden"
       >
         {/* Animated Background Elements */}
         <div className="absolute inset-0 opacity-10">
@@ -110,20 +116,20 @@ const Home: React.FC = () => {
             <h2 className="text-3xl md:text-5xl font-bold text-white mb-8 leading-tight">
               Ready to Transform Healthcare?
             </h2>
-            <p className="text-blue-100 text-lg mb-10 max-w-2xl mx-auto font-medium leading-relaxed">
+            <p className="text-teal-100 text-lg mb-10 max-w-2xl mx-auto font-medium leading-relaxed">
               Join thousands of healthcare providers and patients who trust Pranayuv for their medical technology needs. Experience the future of healthcare today.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link
                 to="/contact"
-                className="group px-10 py-4 bg-white text-blue-600 rounded-2xl font-extrabold shadow-xl hover:-translate-y-1 hover:shadow-2xl transition-all flex items-center gap-3"
+                className="group px-10 py-4 bg-white text-teal-500 rounded-2xl font-extrabold shadow-xl hover:-translate-y-1 hover:shadow-2xl transition-all flex items-center gap-3"
               >
                 Get Started Today
                 <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
               </Link>
               <Link
                 to="/products"
-                className="px-10 py-4 bg-blue-700 text-white border-2 border-white/30 rounded-2xl font-extrabold hover:bg-blue-800 hover:border-white/50 transition-all"
+                className="px-10 py-4 bg-teal-600 text-white border-2 border-white/30 rounded-2xl font-extrabold hover:bg-blue-800 hover:border-white/50 transition-all"
               >
                 Explore Products
               </Link>

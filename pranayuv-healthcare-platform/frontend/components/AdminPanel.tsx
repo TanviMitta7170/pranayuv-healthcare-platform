@@ -72,7 +72,7 @@ const AdminPanel: React.FC<AdminPanelProps> = ({ isOpen, onClose }) => {
             <button 
               key={tab.id}
               onClick={() => setActiveTab(tab.id as Tab)}
-              className={`flex items-center gap-3 px-4 py-3.5 rounded-2xl font-bold text-sm transition-all ${activeTab === tab.id ? 'bg-blue-600 text-white shadow-lg shadow-blue-600/20' : 'text-slate-500 hover:bg-white hover:text-blue-600'}`}
+              className={`flex items-center gap-3 px-4 py-3.5 rounded-2xl font-bold text-sm transition-all ${activeTab === tab.id ? 'bg-teal-500 text-white shadow-lg shadow-teal-500/20' : 'text-slate-500 hover:bg-white hover:text-teal-500'}`}
             >
               <tab.icon className="w-4 h-4" />
               {tab.label}
@@ -96,11 +96,11 @@ const AdminPanel: React.FC<AdminPanelProps> = ({ isOpen, onClose }) => {
             <div className="max-w-2xl">
               <h3 className="text-2xl font-black text-slate-900 mb-8">Add New Product</h3>
               <form onSubmit={handleAddProduct} className="grid grid-cols-2 gap-4">
-                <input placeholder="Product Name" className="col-span-2 bg-slate-50 p-4 rounded-xl outline-none border border-transparent focus:border-blue-500" value={product.name} onChange={e => setProduct({...product, name: e.target.value})} />
-                <input placeholder="Category" className="bg-slate-50 p-4 rounded-xl outline-none border border-transparent focus:border-blue-500" value={product.category} onChange={e => setProduct({...product, category: e.target.value})} />
-                <input placeholder="Price" type="number" className="bg-slate-50 p-4 rounded-xl outline-none border border-transparent focus:border-blue-500" value={product.price} onChange={e => setProduct({...product, price: e.target.value})} />
-                <input placeholder="Image URL" className="col-span-2 bg-slate-50 p-4 rounded-xl outline-none border border-transparent focus:border-blue-500" value={product.imageUrl} onChange={e => setProduct({...product, imageUrl: e.target.value})} />
-                <textarea placeholder="Description" className="col-span-2 bg-slate-50 p-4 rounded-xl outline-none h-32 border border-transparent focus:border-blue-500" value={product.description} onChange={e => setProduct({...product, description: e.target.value})} />
+                <input placeholder="Product Name" className="col-span-2 bg-slate-50 p-4 rounded-xl outline-none border border-transparent focus:border-teal-400" value={product.name} onChange={e => setProduct({...product, name: e.target.value})} />
+                <input placeholder="Category" className="bg-slate-50 p-4 rounded-xl outline-none border border-transparent focus:border-teal-400" value={product.category} onChange={e => setProduct({...product, category: e.target.value})} />
+                <input placeholder="Price" type="number" className="bg-slate-50 p-4 rounded-xl outline-none border border-transparent focus:border-teal-400" value={product.price} onChange={e => setProduct({...product, price: e.target.value})} />
+                <input placeholder="Image URL" className="col-span-2 bg-slate-50 p-4 rounded-xl outline-none border border-transparent focus:border-teal-400" value={product.imageUrl} onChange={e => setProduct({...product, imageUrl: e.target.value})} />
+                <textarea placeholder="Description" className="col-span-2 bg-slate-50 p-4 rounded-xl outline-none h-32 border border-transparent focus:border-teal-400" value={product.description} onChange={e => setProduct({...product, description: e.target.value})} />
                 <button className="col-span-2 bg-slate-900 text-white font-bold py-4 rounded-xl mt-4 hover:bg-slate-800 transition-all">Save Product</button>
               </form>
             </div>
@@ -115,7 +115,7 @@ const AdminPanel: React.FC<AdminPanelProps> = ({ isOpen, onClose }) => {
                     <div className="flex justify-between items-start mb-4">
                       <div>
                         <h4 className="font-bold text-slate-900">{m.name}</h4>
-                        <p className="text-xs text-blue-600 font-bold">{m.email}</p>
+                        <p className="text-xs text-teal-500 font-bold">{m.email}</p>
                       </div>
                       <span className="text-[10px] text-slate-400 font-bold uppercase">{m.createdAt?.split('T')[0]}</span>
                     </div>
@@ -135,9 +135,9 @@ const AdminPanel: React.FC<AdminPanelProps> = ({ isOpen, onClose }) => {
                     <div>
                       <h4 className="font-bold text-slate-900">{a.fullName}</h4>
                       <p className="text-xs text-slate-400 font-bold uppercase">{a.position}</p>
-                      <p className="text-sm text-blue-600 mt-1">{a.email} • {a.phone}</p>
+                      <p className="text-sm text-teal-500 mt-1">{a.email} • {a.phone}</p>
                     </div>
-                    <a href={a.resumeUrl} target="_blank" className="flex items-center gap-2 px-4 py-2 bg-slate-100 hover:bg-blue-100 text-slate-600 hover:text-blue-600 rounded-xl text-xs font-bold transition-all">
+                    <a href={a.resumeUrl} target="_blank" className="flex items-center gap-2 px-4 py-2 bg-slate-100 hover:bg-teal-100 text-slate-600 hover:text-teal-500 rounded-xl text-xs font-bold transition-all">
                       <Download className="w-4 h-4" /> RESUME
                     </a>
                   </div>

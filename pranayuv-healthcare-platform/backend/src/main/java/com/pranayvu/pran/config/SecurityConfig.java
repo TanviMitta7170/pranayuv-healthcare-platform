@@ -32,6 +32,7 @@ public class SecurityConfig {
                 .requestMatchers("/api/auth/**").permitAll()
 
                 .requestMatchers("/api/products").permitAll()
+                .requestMatchers("/api/products/**").permitAll()
                 .requestMatchers("/api/home").permitAll()
                 .requestMatchers("/api/home/type/**").permitAll()
 
@@ -41,8 +42,6 @@ public class SecurityConfig {
                 .requestMatchers("/api/contact").permitAll()
 
                 /* ================= ADMIN ================= */
-
-                .requestMatchers("/api/products/**").hasRole("ADMIN")
                 .requestMatchers("/api/home/**").hasRole("ADMIN")
                 .requestMatchers("/api/career/**").hasRole("ADMIN")
                 .requestMatchers("/api/contact/**").hasRole("ADMIN")

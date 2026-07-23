@@ -1,17 +1,11 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import '../src/styles/ui/tokens.css';
-import '../src/styles/ui/layout.css';
-import '../src/styles/ui/buttons.css';
-import '../src/styles/ui/catalog.css';
-import '../src/styles/ui/modal.css';
-import styles from './Catalog.module.css';
-import { SAMPLE_PRODUCTS } from '../sampleData/products';
 import { Product } from '../types';
 import { apiService } from '../services/apiService';
 import ProductCard from './ProductCard';
 import CategorySidebar from './CategorySidebar';
 import ProductDetailModal from './ProductDetailModal';
 import { resolveCatalogImageUrl } from '../utils/catalogImages';
+import { Search, X } from 'lucide-react';
 
 const Catalog: React.FC = () => {
   const [loading, setLoading] = useState(true);
@@ -24,7 +18,6 @@ const Catalog: React.FC = () => {
     setLoading(true);
     apiService.getProducts().then(data => {
       if (Array.isArray(data)) {
-        // Map backend Product into frontend Product shape safely
         const mapped = data.map((p: any) => ({
           id: p.id,
           name: p.name,
@@ -32,26 +25,15 @@ const Catalog: React.FC = () => {
           description: p.description || '',
           specifications: p.specifications || '',
           features: p.features || [],
-          imageUrl: resolveCatalogImageUrl(p.name, p.category, p.imageUrl || p.image || ''),
+          imageUrl: resolveCatalogImageUrl(p.name, p.category, p.imageUrl || ''),
           price: p.price,
           inStock: typeof p.available === 'boolean'
             ? p.available
-            : (typeof p.stockQuantity === 'number' ? p.stockQuantity > 0 : true)
+            : (typeof p.stockQuantity === 'number' ? p.stockQuantity > 0 : true),
         } as Product));
         setProducts(mapped);
-      } else {
-        // Fallback to sample data
-        setProducts(SAMPLE_PRODUCTS.map((product) => ({
-          ...product,
-          imageUrl: resolveCatalogImageUrl(product.name, product.category, product.imageUrl)
-        })) as Product[]);
       }
-    }).catch(() => {
-      setProducts(SAMPLE_PRODUCTS.map((product) => ({
-        ...product,
-        imageUrl: resolveCatalogImageUrl(product.name, product.category, product.imageUrl)
-      })) as Product[]);
-    }).finally(() => setLoading(false));
+    }).catch(() => {}).finally(() => setLoading(false));
   }, []);
 
   const categories = useMemo(() => {
@@ -63,63 +45,68 @@ const Catalog: React.FC = () => {
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return products.filter(p => {
-      if (category && (p.category || 'General') !== category) return false;
+      if (category && p.category !== category) return false;
       if (!q) return true;
-      return (
-        (p.name || '').toLowerCase().includes(q) ||
-        (p.description || '').toLowerCase().includes(q) ||
-        (p.specifications || '').toLowerCase().includes(q)
-      );
+      return p.name.toLowerCase().includes(q) || p.description.toLowerCase().includes(q);
     });
   }, [products, query, category]);
 
   return (
-    <div className="catalog-page">
-      <div className="catalog-container">
-        <header className="catalog-header">
-            <div className="catalog-title">
-            <div className={`${styles.logoBox} catalog-logo`}>
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 7C3 5.89543 3.89543 5 5 5H19C20.1046 5 21 5.89543 21 7V17C21 18.1046 20.1046 19 19 19H5C3.89543 19 3 18.1046 3 17V7Z" stroke="#0b3b5a" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round"/></svg>
-            </div>
-            <div>
-              <h1 className={styles.title}>Pranayuv Medical — Equipment Catalog</h1>
-              <div className={`${styles.subtitle} catalog-subtitle`}>Premium hospital-grade equipment for enterprise healthcare facilities</div>
-            </div>
-          </div>
+    <div className="min-h-screen bg-slate-50 pt-24">
+      <div className="max-w-7xl mx-auto px-6 py-10">
 
-          <div className="catalog-toolbar">
-            <input className="search-input" placeholder="Search products, specs, categories" value={query} onChange={e => setQuery(e.target.value)} />
-            <button className="clear-button" onClick={() => { setQuery(''); setCategory(null); }}>Reset</button>
-          </div>
-        </header>
+        {/* Header */}
+        <div className="mb-8">
+          <h1 className="text-4xl font-black text-slate-900 mb-2">Equipment Catalog</h1>
+          <p className="text-slate-500">Premium hospital-grade equipment for healthcare facilities</p>
+        </div>
 
-        <div className="catalog-body">
-          <CategorySidebar categories={categories} active={category} onSelect={(c) => setCategory(c)} />
+        {/* Search */}
+        <div className="relative max-w-xl mb-8">
+          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
+          <input
+            type="text"
+            placeholder="Search products, specs, categories..."
+            value={query}
+            onChange={e => setQuery(e.target.value)}
+            className="w-full pl-12 pr-10 py-3 border-2 border-slate-200 rounded-2xl focus:border-teal-400 focus:outline-none bg-white text-sm"
+          />
+          {query && (
+            <button onClick={() => setQuery('')} className="absolute right-4 top-1/2 -translate-y-1/2">
+              <X className="w-4 h-4 text-slate-400 hover:text-slate-600" />
+            </button>
+          )}
+        </div>
 
-          <main>
+        <div className="flex gap-8">
+          <CategorySidebar categories={categories} active={category} onSelect={setCategory} />
+
+          <main className="flex-1">
             {loading ? (
-              <div className="loading-state">Loading catalog — please wait…</div>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {[1,2,3,4,5,6].map(i => (
+                  <div key={i} className="bg-slate-200 animate-pulse h-72 rounded-2xl" />
+                ))}
+              </div>
+            ) : filtered.length === 0 ? (
+              <div className="text-center py-20 bg-white rounded-2xl border border-slate-100">
+                <p className="text-slate-500 font-semibold">No products found. Try adjusting your search or filters.</p>
+              </div>
             ) : (
               <>
-                <div className="catalog-meta">
-                  <div className="kicker">Showing <strong>{filtered.length}</strong> products</div>
+                <p className="text-sm text-slate-500 mb-4 font-semibold">Showing <strong className="text-slate-800">{filtered.length}</strong> products</p>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {filtered.map(p => (
+                    <ProductCard key={p.id} product={p} onView={setSelected} />
+                  ))}
                 </div>
-                {filtered.length === 0 ? (
-                  <div className="empty-state">No products found. Try adjusting filters or search terms.</div>
-                ) : (
-                  <section className="product-grid">
-                    {filtered.map(p => (
-                      <ProductCard key={p.id} product={p} onView={(prod) => setSelected(prod)} />
-                    ))}
-                  </section>
-                )}
               </>
             )}
           </main>
         </div>
-
-        <ProductDetailModal product={selected} onClose={() => setSelected(null)} />
       </div>
+
+      <ProductDetailModal product={selected} onClose={() => setSelected(null)} />
     </div>
   );
 };

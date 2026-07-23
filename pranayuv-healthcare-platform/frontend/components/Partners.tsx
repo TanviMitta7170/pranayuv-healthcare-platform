@@ -14,8 +14,8 @@ const Partners: React.FC = () => {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <h3 className="text-3xl font-bold text-blue-500 mb-2">Incubated At</h3>
-          <div className="w-16 h-1 bg-blue-400 mx-auto mb-3 rounded-full" />
+          <h3 className="text-3xl font-bold text-teal-400 mb-2">Incubated At</h3>
+          <div className="w-16 h-1 bg-teal-400 mx-auto mb-3 rounded-full" />
           <p className="text-slate-500 text-sm mb-10">Proudly supported by leading innovation centers</p>
           <div className="flex flex-wrap items-center justify-center gap-16">
             <motion.div
@@ -51,8 +51,8 @@ const Partners: React.FC = () => {
           viewport={{ once: true }}
           className="text-center"
         >
-          <h3 className="text-3xl font-bold text-blue-500 mb-2">Certified With</h3>
-          <div className="w-16 h-1 bg-blue-400 mx-auto mb-3 rounded-full" />
+          <h3 className="text-3xl font-bold text-teal-400 mb-2">Certified With</h3>
+          <div className="w-16 h-1 bg-teal-400 mx-auto mb-3 rounded-full" />
           <p className="text-slate-500 text-sm mb-10">Recognized by premier healthcare certification authorities</p>
           <div className="flex flex-wrap items-center justify-center gap-16">
             <motion.div

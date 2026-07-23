@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.*;
 
 import com.pranayvu.pran.model.Contact;
 import com.pranayvu.pran.repo.ContactRepo;
+import com.pranayvu.pran.service.EmailService;
 import jakarta.validation.Valid;
 
 @RestController
@@ -21,6 +22,9 @@ public class ContactController {
     @Autowired
     private ContactRepo contactRepo;
 
+    @Autowired
+    private EmailService emailService;
+
     /* =====================
        PUBLIC – Submit Form
        ===================== */
@@ -28,6 +32,15 @@ public class ContactController {
     public ResponseEntity<?> submitContact(@Valid @RequestBody Contact contact) {
         contact.setCreatedAt(LocalDateTime.now());
         Contact saved = contactRepo.save(contact);
+
+        // Send email notification (non-blocking — failure won't affect response)
+        emailService.sendContactEmail(
+            saved.getName(),
+            saved.getEmail(),
+            saved.getSubject(),
+            saved.getMessage()
+        );
+
         return ResponseEntity.ok(Map.of(
             "message", "Message received successfully",
             "id", saved.getId(),
@@ -45,12 +58,6 @@ public class ContactController {
     @GetMapping
     @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<List<Contact>> getAllContacts() {
-        List<Contact> contacts = contactRepo.findAll();
-
-        if (contacts.isEmpty()) {
-            return ResponseEntity.ok(List.of());
-        }
-
-        return ResponseEntity.ok(contacts);
+        return ResponseEntity.ok(contactRepo.findAll());
     }
 }

@@ -56,9 +56,9 @@ const Services: React.FC = () => {
         'Electronic health records',
         'Secure messaging platform'
       ],
-      color: 'from-blue-500 to-cyan-500',
-      bgColor: 'bg-blue-50',
-      textColor: 'text-blue-600'
+      color: 'from-teal-400 to-cyan-500',
+      bgColor: 'bg-teal-50',
+      textColor: 'text-teal-500'
     },
     {
       icon: Heart,
@@ -115,7 +115,7 @@ const Services: React.FC = () => {
       icon: Shield,
       title: 'Secure & Private',
       description: 'HIPAA compliant with end-to-end encryption',
-      color: 'text-blue-600'
+      color: 'text-teal-500'
     },
     {
       icon: Clock,
@@ -176,7 +176,7 @@ const Services: React.FC = () => {
         </div>
 
         <motion.div
-          className="absolute top-20 right-10 w-96 h-96 bg-blue-500/20 rounded-full blur-3xl"
+          className="absolute top-20 right-10 w-96 h-96 bg-teal-400/20 rounded-full blur-3xl"
           animate={{
             scale: [1, 1.2, 1],
             x: [0, 50, 0],
@@ -203,7 +203,7 @@ const Services: React.FC = () => {
                 Technology Solutions
               </span>
             </h1>
-            <p className="text-xl text-blue-100 leading-relaxed">
+            <p className="text-xl text-teal-100 leading-relaxed">
               From real-time monitoring to AI-powered diagnostics, we provide end-to-end healthcare technology solutions that transform patient care.
             </p>
           </div>
@@ -240,8 +240,8 @@ const Services: React.FC = () => {
                 onClick={() => setActiveService(index)}
                 className={`cursor-pointer p-8 rounded-3xl border-2 transition-all ${
                   activeService === index
-                    ? 'border-blue-500 shadow-2xl shadow-blue-500/20 bg-gradient-to-br from-blue-50 to-white'
-                    : 'border-slate-100 shadow-lg hover:border-blue-200 bg-white'
+                    ? 'border-teal-400 shadow-2xl shadow-teal-400/20 bg-gradient-to-br from-teal-50 to-white'
+                    : 'border-slate-100 shadow-lg hover:border-teal-200 bg-white'
                 }`}
               >
                 <div className={`w-16 h-16 bg-gradient-to-br ${service.color} rounded-2xl flex items-center justify-center mb-6`}>
@@ -328,7 +328,7 @@ const Services: React.FC = () => {
 
           <div className="relative">
             {/* Connection Line */}
-            <div className="hidden lg:block absolute top-24 left-0 right-0 h-1 bg-gradient-to-r from-blue-200 via-blue-400 to-blue-600" style={{ top: '4rem' }} />
+            <div className="hidden lg:block absolute top-24 left-0 right-0 h-1 bg-gradient-to-r from-blue-200 via-blue-400 to-teal-500" style={{ top: '4rem' }} />
 
             <div className="grid md:grid-cols-3 lg:grid-cols-5 gap-8">
               {process.map((item, index) => (
@@ -340,8 +340,8 @@ const Services: React.FC = () => {
                   transition={{ duration: 0.5, delay: index * 0.1 }}
                   className="relative"
                 >
-                  <div className="bg-white p-6 rounded-3xl shadow-lg border-2 border-blue-100 hover:shadow-2xl transition-all">
-                    <div className="w-16 h-16 bg-gradient-to-br from-blue-600 to-blue-800 rounded-2xl flex items-center justify-center mb-4 mx-auto text-white text-2xl font-black">
+                  <div className="bg-white p-6 rounded-3xl shadow-lg border-2 border-teal-100 hover:shadow-2xl transition-all">
+                    <div className="w-16 h-16 bg-gradient-to-br from-teal-500 to-blue-800 rounded-2xl flex items-center justify-center mb-4 mx-auto text-white text-2xl font-black">
                       {item.step}
                     </div>
                     <h3 className="text-lg font-bold text-slate-900 mb-2 text-center">{item.title}</h3>
@@ -356,11 +356,12 @@ const Services: React.FC = () => {
 
       {/* CTA Section */}
       <motion.section
+        id="schedule-consultation"
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true }}
         variants={fadeInUp}
-        className="py-20 bg-gradient-to-br from-blue-600 to-purple-600 relative overflow-hidden"
+        className="py-20 bg-gradient-to-br from-teal-500 to-purple-600 relative overflow-hidden"
       >
         <div className="absolute inset-0 opacity-10" style={{
           backgroundImage: 'radial-gradient(circle, white 1px, transparent 1px)',
@@ -371,14 +372,14 @@ const Services: React.FC = () => {
           <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
             Ready to Transform Your Healthcare?
           </h2>
-          <p className="text-blue-100 text-lg mb-10 leading-relaxed">
+          <p className="text-teal-100 text-lg mb-10 leading-relaxed">
             Let's discuss how our solutions can revolutionize your healthcare delivery
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <button className="px-10 py-4 bg-white text-blue-600 rounded-2xl font-bold shadow-xl hover:-translate-y-1 transition-all">
+            <a href="/schedule-consultation" className="px-10 py-4 bg-white text-teal-500 rounded-2xl font-bold shadow-xl hover:-translate-y-1 transition-all">
               Schedule Consultation
-            </button>
-            <button className="px-10 py-4 bg-blue-700 border-2 border-white text-white rounded-2xl font-bold hover:bg-blue-800 transition-all">
+            </a>
+            <button className="px-10 py-4 bg-teal-600 border-2 border-white text-white rounded-2xl font-bold hover:bg-blue-800 transition-all">
               Download Brochure
             </button>
           </div>

@@ -5,12 +5,12 @@ import { Target, Eye, Heart, Users, Award, TrendingUp, Globe, Shield } from 'luc
 const About: React.FC = () => {
   const fadeIn = {
     hidden: { opacity: 0 },
-    visible: { opacity: 1, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } }
+    visible: { opacity: 1, transition: { duration: 0.7 } }
   };
 
   const fadeUp = {
     hidden: { opacity: 0, y: 24 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } }
+    visible: { opacity: 1, y: 0, transition: { duration: 0.7 } }
   };
 
   const stagger = {
@@ -21,35 +21,41 @@ const About: React.FC = () => {
   const floatY = {
     animate: {
       y: [0, -10, 0],
-      transition: { duration: 6, repeat: Infinity, ease: 'easeInOut' }
+      transition: { duration: 6, repeat: Infinity }
     }
   };
 
   const team = [
     {
-      name: 'Dr. ABc',
-      role: 'Chief Medical Officer',
-      image: 'https://ui-avatars.com/api/?name=Sarah+Johnson&background=2563eb&color=fff&size=200',
-      bio: '15+ years in healthcare innovation'
+      name: 'P S Rama Krishna',
+      role: 'Founder',
+      image: '/assets/team/P S Rama Krishna.jpeg',
+      bio: 'Visionary founder building the future of healthcare technology'
     },
     {
-      name: 'XYZ',
-      role: 'CTO',
-      image: 'https://ui-avatars.com/api/?name=Michael+Chen&background=0891b2&color=fff&size=200',
-      bio: 'AI & IoT expert with 20+ patents'
+      name: 'Shrushti',
+      role: 'Brand & Growth Team Lead',
+      image: '/assets/team/Shrushti.jpeg',
+      bio: 'Driving brand identity and growth strategy at Pranayuv'
     },
     {
-      name: 'Dr. xyz',
-      role: 'Head of Research',
-      image: 'https://ui-avatars.com/api/?name=Priya+Patel&background=7c3aed&color=fff&size=200',
-      bio: 'Published researcher in medical tech'
+      name: 'Suraj Khaar',
+      role: 'Software Technical Team Lead',
+      image: '/assets/team/Suraj khaar.jpeg',
+      bio: 'Leading software development and technical innovation'
     },
     {
-      name: 'Complete Name',
-      role: 'VP of Operations',
-      image: 'https://ui-avatars.com/api/?name=James+Williams&background=16a34a&color=fff&size=200',
-      bio: 'Scaling healthcare solutions globally'
-    }
+      name: 'Nandani Rana',
+      role: 'HRA',
+      image: '/assets/team/Nandani Rana.jpeg',
+      bio: 'Managing human resources and administration'
+    },
+    {
+      name: 'P Ajay',
+      role: 'Director - Finance',
+      image: '/assets/team/P Ajay.jpeg',
+      bio: 'Overseeing financial strategy and operations'
+    },
   ];
 
   const values = [
@@ -63,7 +69,7 @@ const About: React.FC = () => {
       icon: Shield,
       title: 'Trust & Security',
       description: 'HIPAA-compliant systems with military-grade encryption protecting patient data.',
-      color: 'from-blue-500 to-cyan-500'
+      color: 'from-teal-400 to-cyan-500'
     },
     {
       icon: TrendingUp,
@@ -84,7 +90,7 @@ const About: React.FC = () => {
       {/* Hero */}
       <section className="relative overflow-hidden">
         <motion.div
-          className="absolute -top-24 -right-16 h-80 w-80 rounded-full bg-blue-500/20 blur-3xl"
+          className="absolute -top-24 -right-16 h-80 w-80 rounded-full bg-teal-400/20 blur-3xl"
           variants={floatY}
           animate="animate"
         />
@@ -101,7 +107,7 @@ const About: React.FC = () => {
         <div className="max-w-7xl mx-auto px-6 pt-32 pb-20 relative z-10">
           <motion.div initial="hidden" animate="visible" variants={stagger} className="grid lg:grid-cols-2 gap-12 items-center">
             <motion.div variants={fadeUp}>
-              <span className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white/10 border border-white/20 text-sm font-semibold text-blue-100">
+              <span className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white/10 border border-white/20 text-sm font-semibold text-teal-100">
                 About Pranayuv
               </span>
               <h1 className="mt-6 text-5xl md:text-7xl font-black leading-tight">
@@ -123,7 +129,7 @@ const About: React.FC = () => {
             </motion.div>
 
             <motion.div variants={fadeIn} className="relative">
-              <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-blue-500/20 to-cyan-400/20 blur-2xl" />
+              <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-teal-400/20 to-cyan-400/20 blur-2xl" />
               <div className="relative grid gap-4 p-6 rounded-3xl bg-white/5 border border-white/10 backdrop-blur">
                 {[
                   { icon: Target, title: 'Precision Care', text: 'Real-time insights with clinical-grade accuracy.' },
@@ -135,7 +141,7 @@ const About: React.FC = () => {
                     variants={fadeUp}
                     className="flex gap-4 p-4 rounded-2xl bg-slate-900/60 border border-white/10"
                   >
-                    <div className="h-12 w-12 rounded-xl bg-gradient-to-br from-blue-500 to-cyan-400 flex items-center justify-center">
+                    <div className="h-12 w-12 rounded-xl bg-gradient-to-br from-teal-400 to-cyan-400 flex items-center justify-center">
                       <item.icon className="h-6 w-6 text-white" />
                     </div>
                     <div>
@@ -154,7 +160,7 @@ const About: React.FC = () => {
       <section className="py-20 bg-slate-950">
         <div className="max-w-7xl mx-auto px-6">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="grid md:grid-cols-2 gap-8">
-            <motion.div variants={fadeUp} className="rounded-3xl p-10 bg-gradient-to-br from-blue-500/10 via-blue-500/5 to-transparent border border-blue-500/20">
+            <motion.div variants={fadeUp} className="rounded-3xl p-10 bg-gradient-to-br from-teal-400/10 via-teal-400/5 to-transparent border border-teal-400/20">
               <Target className="h-12 w-12 text-blue-300" />
               <h2 className="mt-5 text-3xl font-bold">Our Mission</h2>
               <p className="mt-4 text-slate-300 leading-relaxed">
@@ -182,7 +188,7 @@ const About: React.FC = () => {
             </p>
           </motion.div>
 
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="grid md:grid-cols-2 lg:grid-cols-5 gap-6">
             {values.map((value, index) => (
               <motion.div
                 key={index}
@@ -233,7 +239,7 @@ const About: React.FC = () => {
             ))}
           </motion.div>
 
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="mt-10 rounded-3xl p-8 bg-gradient-to-br from-blue-500/10 via-cyan-500/5 to-transparent border border-blue-500/20 text-center">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="mt-10 rounded-3xl p-8 bg-gradient-to-br from-teal-400/10 via-cyan-500/5 to-transparent border border-teal-400/20 text-center">
             <p className="text-slate-200 text-lg">
               From a bold student idea to a purpose-driven company creating real-world healthcare solutions - our journey continues with each innovation making healthcare more accessible and intelligent.
             </p>
@@ -251,10 +257,10 @@ const About: React.FC = () => {
             </p>
           </motion.div>
 
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="flex gap-6 overflow-x-auto pb-4">
             {team.map((member) => (
-              <motion.div key={member.name} variants={fadeUp} whileHover={{ y: -8 }} className="rounded-3xl overflow-hidden bg-slate-900/70 border border-white/10">
-                <div className="aspect-square bg-gradient-to-br from-slate-800 to-slate-900">
+              <motion.div key={member.name} variants={fadeUp} whileHover={{ y: -8 }} className="rounded-3xl overflow-hidden bg-slate-900/70 border border-white/10 flex-shrink-0 w-56">
+                <div className="h-56 w-56 bg-gradient-to-br from-slate-800 to-slate-900">
                   <img src={member.image} alt={member.name} className="w-full h-full object-cover" />
                 </div>
                 <div className="p-6 text-center">

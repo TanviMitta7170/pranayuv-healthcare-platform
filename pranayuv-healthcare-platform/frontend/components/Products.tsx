@@ -1,92 +1,147 @@
-
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import { apiService } from '../services/apiService';
 import { Product } from '../types';
-import formatINR from '../utils/priceFormatter';
-import { ShoppingCart, Plus, ArrowRight } from 'lucide-react';
+import { MessageCircle, Mail, ArrowRight } from 'lucide-react';
+import { resolveCatalogImageUrl } from '../utils/catalogImages';
+
+const WHATSAPP_NUMBER = '919676448550';
 
 const Products: React.FC = () => {
+  const navigate = useNavigate();
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // Hits /api/products as per the ProductController
     apiService.getProducts().then(data => {
-      setProducts(Array.isArray(data) ? data : []);
+      const mapped = Array.isArray(data)
+        ? data.slice(0, 3).map((product: any) => ({
+            ...product,
+            imageUrl: resolveCatalogImageUrl(product.name, product.category, product.imageUrl)
+          }))
+        : [];
+      setProducts(mapped);
       setLoading(false);
-    }).catch(() => {
-      setLoading(false);
-    });
+    }).catch(() => setLoading(false));
   }, []);
 
   return (
-    <section id="products" className="py-24 bg-slate-50">
+    <section className="py-20 bg-white">
       <div className="max-w-7xl mx-auto px-6">
-        <div className="flex flex-col md:flex-row items-end justify-between mb-16 gap-6">
-          <div className="text-left">
-            <h2 className="text-sm font-extrabold text-blue-600 uppercase tracking-[0.2em] mb-4">Our Catalog</h2>
-            <h3 className="text-4xl font-bold text-slate-900">Featured Products</h3>
+        {/* Header */}
+        <div className="flex items-center justify-between mb-12">
+          <div>
+            <span className="inline-block px-4 py-1.5 bg-teal-100 text-teal-600 text-sm font-bold rounded-full uppercase tracking-widest mb-3">
+              Our Products
+            </span>
+            <h2 className="text-4xl md:text-5xl font-bold text-slate-900">
+              Featured Equipment
+            </h2>
+            <p className="text-slate-500 text-lg mt-3 max-w-xl">
+              Premium hospital-grade equipment trusted by healthcare professionals
+            </p>
           </div>
-          <button className="flex items-center gap-2 text-blue-600 font-bold hover:gap-3 transition-all">
-            Browse All Products <ArrowRight className="w-5 h-5" />
-          </button>
+          <Link
+            to="/products"
+            className="hidden md:flex items-center gap-2 px-6 py-3 bg-teal-500 hover:bg-teal-600 text-white font-bold rounded-2xl transition-all hover:-translate-y-0.5 shadow-lg shadow-teal-500/20"
+          >
+            View All Products
+            <ArrowRight className="w-4 h-4" />
+          </Link>
         </div>
 
+        {/* Products Grid */}
         {loading ? (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {[1, 2, 3].map(i => (
-              <div key={i} className="bg-slate-200 animate-pulse h-[400px] rounded-3xl"></div>
-            ))}
-          </div>
-        ) : products.length === 0 ? (
-          <div className="text-center py-20 bg-white rounded-[3rem] border border-dashed border-slate-200">
-             <p className="text-slate-400 font-bold italic">Our innovative medical catalog is coming soon.</p>
+            {[1, 2, 3].map(i => <div key={i} className="bg-slate-200 animate-pulse h-96 rounded-3xl" />)}
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
-            {products.map((product) => (
-              <div key={product.id} className="group bg-white rounded-[2rem] overflow-hidden border border-slate-100 shadow-sm hover:shadow-2xl transition-all duration-500 hover:-translate-y-2">
-                <div className="relative h-64 overflow-hidden">
-                  <img 
-                    src={product.imageUrl} 
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {products.map((product, index) => (
+              <motion.div
+                key={product.id || product.name}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+                whileHover={{ y: -8 }}
+                className="group bg-white rounded-[2rem] overflow-hidden border border-slate-100 shadow-sm hover:shadow-2xl transition-all duration-500"
+              >
+                {/* Image */}
+                <div
+                  className="relative h-56 overflow-hidden bg-slate-100 cursor-pointer"
+                  onClick={() => navigate(`/products/${product.id}`)}
+                >
+                  <img
+                    src={product.imageUrl || resolveCatalogImageUrl(product.name, product.category)}
                     alt={product.name}
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                    onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
                   />
-                  <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-sm text-blue-600 text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+                  <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-sm text-teal-500 text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">
                     {product.category}
                   </div>
-                  <button className="absolute bottom-4 right-4 w-12 h-12 bg-blue-600 text-white rounded-full flex items-center justify-center shadow-lg shadow-blue-500/40 opacity-0 group-hover:opacity-100 transition-all transform translate-y-4 group-hover:translate-y-0">
-                    <Plus className="w-6 h-6" />
-                  </button>
                 </div>
-                
-                <div className="p-8">
-                  <div className="flex items-start justify-between mb-4">
-                    <h4 className="text-xl font-bold text-slate-900 leading-tight group-hover:text-blue-600 transition-colors">
-                      {product.name}
-                    </h4>
-                    {product.price && (
-                      <span className="text-blue-600 font-extrabold text-lg">{formatINR(product.price)}</span>
-                    )}
-                  </div>
-                  <p className="text-slate-500 text-sm mb-8 leading-relaxed">
+
+                {/* Info */}
+                <div className="p-6">
+                  <h4
+                    className="text-lg font-bold text-slate-900 leading-tight group-hover:text-teal-500 transition-colors mb-2 cursor-pointer"
+                    onClick={() => navigate(`/products/${product.id}`)}
+                  >
+                    {product.name}
+                  </h4>
+                  <p className="text-slate-500 text-sm mb-5 leading-relaxed line-clamp-2">
                     {product.description}
                   </p>
-                  
-                  <div className="flex items-center gap-4">
-                    <button className="flex-1 py-3 px-6 bg-slate-900 text-white rounded-xl font-bold text-sm hover:bg-slate-800 transition-colors flex items-center justify-center gap-2">
-                      <ShoppingCart className="w-4 h-4" />
-                      Add to Cart
-                    </button>
-                    <button className="w-12 h-12 flex items-center justify-center border border-slate-200 rounded-xl hover:bg-slate-50 transition-colors">
-                      <ArrowRight className="w-5 h-5 text-slate-400" />
-                    </button>
+                  <div className="flex items-center gap-3">
+                    <a
+                      href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Hi, I'm interested in ${product.name}. Please share more details.`)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={e => e.stopPropagation()}
+                      className="flex-1 py-2.5 px-4 bg-green-500 hover:bg-green-600 text-white rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition-all"
+                    >
+                      <MessageCircle className="w-4 h-4" />
+                      Message to Order
+                    </a>
+                    <a
+                      href={`mailto:info@pranayuv.com?subject=Quotation: ${product.name}`}
+                      onClick={e => e.stopPropagation()}
+                      className="py-2.5 px-4 border-2 border-slate-200 hover:border-teal-300 text-slate-600 hover:text-teal-500 rounded-xl font-bold text-sm flex items-center justify-center transition-all hover:bg-teal-50"
+                    >
+                      <Mail className="w-4 h-4" />
+                    </a>
                   </div>
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
         )}
+
+        {/* Mobile View All Button */}
+        <div className="mt-10 text-center md:hidden">
+          <Link
+            to="/products"
+            className="inline-flex items-center gap-2 px-8 py-4 bg-teal-500 hover:bg-teal-600 text-white font-bold rounded-2xl transition-all shadow-lg shadow-teal-500/20"
+          >
+            View All Products
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
+
+        {/* Desktop View All */}
+        <div className="mt-10 text-center hidden md:block">
+          <Link
+            to="/products"
+            className="inline-flex items-center gap-2 text-teal-500 hover:text-teal-600 font-bold transition-colors"
+          >
+            Browse all 108 products
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
       </div>
     </section>
   );

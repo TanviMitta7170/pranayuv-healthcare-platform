@@ -8,10 +8,9 @@ const blog2 = 'https://via.placeholder.com/600x400?text=Medical+Professionals';
 const blog5 = 'https://via.placeholder.com/600x400?text=Creative+Lab';
 const blog6 = 'https://via.placeholder.com/600x400?text=Minister+Visit';
 
-const Blog: React.FC = () => {
+const UpdatesPage: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
-
   const fadeInUp = {
     hidden: { opacity: 0, y: 30 },
     visible: { 
@@ -122,7 +121,7 @@ const Blog: React.FC = () => {
                 Innovation Hub
               </span>
             </h1>
-            <p className="text-xl text-blue-100 leading-relaxed">
+            <p className="text-xl text-teal-100 leading-relaxed">
               Stay updated with the latest trends, research, and insights in healthcare technology
             </p>
           </div>
@@ -141,7 +140,7 @@ const Blog: React.FC = () => {
                 placeholder="Search articles..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-12 pr-4 py-3 border-2 border-slate-200 rounded-2xl focus:border-blue-500 focus:outline-none transition-all"
+                className="w-full pl-12 pr-4 py-3 border-2 border-slate-200 rounded-2xl focus:border-teal-400 focus:outline-none transition-all"
               />
             </div>
 
@@ -154,7 +153,7 @@ const Blog: React.FC = () => {
                   onClick={() => setSelectedCategory(category)}
                   className={`px-4 py-2 rounded-xl font-semibold whitespace-nowrap transition-all ${
                     selectedCategory === category
-                      ? 'bg-blue-600 text-white shadow-lg'
+                      ? 'bg-teal-500 text-white shadow-lg'
                       : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                   }`}
                 >
@@ -178,7 +177,7 @@ const Blog: React.FC = () => {
               className="mb-12"
             >
               <div className="flex items-center gap-3 mb-2">
-                <TrendingUp className="w-6 h-6 text-blue-600" />
+                <TrendingUp className="w-6 h-6 text-teal-500" />
                 <h2 className="text-3xl md:text-4xl font-bold text-slate-900">Featured Articles</h2>
               </div>
               <p className="text-slate-600">Our most popular and impactful stories</p>
@@ -204,7 +203,7 @@ const Blog: React.FC = () => {
                   </div>
                   <div className="p-8">
                     <div className="flex items-center gap-4 mb-4 text-sm text-slate-500">
-                      <span className="px-3 py-1 bg-blue-50 text-blue-600 rounded-full font-semibold">
+                      <span className="px-3 py-1 bg-teal-50 text-teal-500 rounded-full font-semibold">
                         {post.category}
                       </span>
                       <span className="flex items-center gap-1">
@@ -212,7 +211,7 @@ const Blog: React.FC = () => {
                         {new Date(post.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
                       </span>
                     </div>
-                    <h3 className="text-2xl font-bold text-slate-900 mb-3 group-hover:text-blue-600 transition-colors">
+                    <h3 className="text-2xl font-bold text-slate-900 mb-3 group-hover:text-teal-500 transition-colors">
                       {post.title}
                     </h3>
                     <p className="text-slate-600 mb-6 leading-relaxed">{post.excerpt}</p>
@@ -229,7 +228,7 @@ const Blog: React.FC = () => {
                     )}
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-500 rounded-full flex items-center justify-center text-white font-bold">
+                        <div className="w-10 h-10 bg-gradient-to-br from-teal-400 to-purple-500 rounded-full flex items-center justify-center text-white font-bold">
                           {post.author.split(' ').map(n => n[0]).join('')}
                         </div>
                         <div>
@@ -241,7 +240,7 @@ const Blog: React.FC = () => {
                         </div>
                       </div>
                       {!post.videoUrl && (
-                        <button className="flex items-center gap-2 text-blue-600 font-bold hover:gap-3 transition-all">
+                        <button className="flex items-center gap-2 text-teal-500 font-bold hover:gap-3 transition-all">
                           Read More
                           <ArrowRight className="w-4 h-4" />
                         </button>
@@ -293,7 +292,7 @@ const Blog: React.FC = () => {
                 </div>
                 <div className="p-6">
                   <div className="flex items-center gap-3 mb-3 text-xs text-slate-500">
-                    <span className="px-2 py-1 bg-blue-50 text-blue-600 rounded-full font-semibold">
+                    <span className="px-2 py-1 bg-teal-50 text-teal-500 rounded-full font-semibold">
                       {post.category}
                     </span>
                     <span className="flex items-center gap-1">
@@ -301,7 +300,7 @@ const Blog: React.FC = () => {
                       {new Date(post.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
                     </span>
                   </div>
-                  <h3 className="text-xl font-bold text-slate-900 mb-2 group-hover:text-blue-600 transition-colors line-clamp-2">
+                  <h3 className="text-xl font-bold text-slate-900 mb-2 group-hover:text-teal-500 transition-colors line-clamp-2">
                     {post.title}
                   </h3>
                   <p className="text-slate-600 text-sm mb-4 leading-relaxed line-clamp-3">{post.excerpt}</p>
@@ -318,7 +317,7 @@ const Blog: React.FC = () => {
                   )}
                   <div className="flex items-center justify-between pt-4 border-t border-slate-100">
                     <div className="flex items-center gap-2">
-                      <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-purple-500 rounded-full flex items-center justify-center text-white text-xs font-bold">
+                      <div className="w-8 h-8 bg-gradient-to-br from-teal-400 to-purple-500 rounded-full flex items-center justify-center text-white text-xs font-bold">
                         {post.author.split(' ').map(n => n[0]).join('')}
                       </div>
                       <span className="text-xs font-semibold text-slate-700">{post.author}</span>
@@ -349,7 +348,7 @@ const Blog: React.FC = () => {
         whileInView="visible"
         viewport={{ once: true }}
         variants={fadeInUp}
-        className="py-20 bg-gradient-to-br from-blue-600 to-purple-600 relative overflow-hidden"
+        className="py-20 bg-gradient-to-br from-teal-500 to-purple-600 relative overflow-hidden"
       >
         <div className="absolute inset-0 opacity-10" style={{
           backgroundImage: 'radial-gradient(circle, white 1px, transparent 1px)',
@@ -360,7 +359,7 @@ const Blog: React.FC = () => {
           <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
             Stay Updated
           </h2>
-          <p className="text-blue-100 text-lg mb-10">
+          <p className="text-teal-100 text-lg mb-10">
             Subscribe to our newsletter for the latest healthcare technology insights
           </p>
           <div className="flex flex-col sm:flex-row gap-4 max-w-xl mx-auto">
@@ -369,7 +368,7 @@ const Blog: React.FC = () => {
               placeholder="Enter your email"
               className="flex-1 px-6 py-4 rounded-2xl border-2 border-white/30 bg-white/10 backdrop-blur-sm text-white placeholder-blue-200 focus:outline-none focus:border-white"
             />
-            <button className="px-8 py-4 bg-white text-blue-600 rounded-2xl font-bold hover:shadow-xl transition-all">
+            <button className="px-8 py-4 bg-white text-teal-500 rounded-2xl font-bold hover:shadow-xl transition-all">
               Subscribe
             </button>
           </div>
@@ -379,4 +378,4 @@ const Blog: React.FC = () => {
   );
 };
 
-// export default Blog;
+export default UpdatesPage;

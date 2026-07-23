@@ -12,7 +12,7 @@ const LoadingSpinner: React.FC = () => {
       >
         {/* Main Spinner */}
         <motion.div
-          className="w-20 h-20 border-4 border-blue-200 border-t-blue-600 rounded-full"
+          className="w-20 h-20 border-4 border-teal-200 border-t-teal-500 rounded-full"
           animate={{ rotate: 360 }}
           transition={{
             duration: 1,
@@ -46,7 +46,7 @@ const LoadingSpinner: React.FC = () => {
               repeat: Infinity,
               ease: "easeInOut"
             }}
-            className="text-blue-600 font-black text-xl"
+            className="text-teal-500 font-black text-xl"
           >
             P
           </motion.div>
