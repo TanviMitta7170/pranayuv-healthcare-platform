@@ -84,7 +84,7 @@ const ProductDetailModal: React.FC<Props> = ({ product, onClose }) => {
                   Message to Order
                 </a>
                 <a
-                  href={`mailto:info@pranayuv.com?subject=Quotation Request: ${product.name}`}
+                  href={`mailto:sales@pranayuv.com?subject=Quotation Request: ${product.name}`}
                   className="flex items-center justify-center gap-2 py-3 border-2 border-slate-200 hover:border-blue-300 text-slate-700 hover:text-teal-500 font-bold rounded-2xl transition-all hover:bg-teal-50"
                 >
                   <Mail className="w-4 h-4" />

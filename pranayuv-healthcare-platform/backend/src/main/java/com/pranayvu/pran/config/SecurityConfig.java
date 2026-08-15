@@ -2,33 +2,38 @@ package com.pranayvu.pran.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.web.cors.CorsConfigurationSource;
 
 @Configuration
 public class SecurityConfig {
 
     private final JwtAuthenticationFilter jwtFilter;
     private final CustomAccessDeniedHandler accessDeniedHandler;
+    private final CorsConfigurationSource corsConfigurationSource;
 
     public SecurityConfig(JwtAuthenticationFilter jwtFilter,
-                          CustomAccessDeniedHandler accessDeniedHandler) {
+                          CustomAccessDeniedHandler accessDeniedHandler,
+                          CorsConfigurationSource corsConfigurationSource) {
         this.jwtFilter = jwtFilter;
         this.accessDeniedHandler = accessDeniedHandler;
+        this.corsConfigurationSource = corsConfigurationSource;
     }
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 
         http
+            // CORS must be configured at the Spring Security level so that
+            // OPTIONS preflight requests are handled before security checks.
+            .cors(cors -> cors.configurationSource(corsConfigurationSource))
             .csrf(csrf -> csrf.disable())
 
             .authorizeHttpRequests(auth -> auth
 
                 /* ================= PUBLIC ================= */
-
                 .requestMatchers("/api/auth/**").permitAll()
 
                 .requestMatchers("/api/products").permitAll()
@@ -47,7 +52,6 @@ public class SecurityConfig {
                 .requestMatchers("/api/contact/**").hasRole("ADMIN")
 
                 /* ================= OTHERS ================= */
-
                 .anyRequest().authenticated()
             )
 
@@ -56,7 +60,7 @@ public class SecurityConfig {
 
             /* SECURITY HEADERS */
             .headers(headers -> headers
-                .contentSecurityPolicy(c -> 
+                .contentSecurityPolicy(c ->
                     c.policyDirectives("default-src 'self'")
                 )
                 .frameOptions(frame -> frame.sameOrigin())

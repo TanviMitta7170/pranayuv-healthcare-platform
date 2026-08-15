@@ -13,7 +13,6 @@ import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/products")
-@CrossOrigin(origins = "${app.cors.allowed-origins:http://localhost:5173}")
 public class ProductController {
 
     @Autowired

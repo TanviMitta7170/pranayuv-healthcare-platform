@@ -9,8 +9,9 @@ import {
 import { apiService } from '../services/apiService';
 import { resolveCatalogImageUrl } from '../utils/catalogImages';
 import LoadingSpinner from '../components/LoadingSpinner';
-import ICUBedShowcase from '../components/ICUBedShowcase';
+import ICUBedShowcase, { PRODUCT_FRAME_CONFIG } from '../components/ICUBedShowcase';
 import AttendantBedShowcase from '../components/AttendantBedShowcase';
+
 
 interface Product {
   id: number;
@@ -54,26 +55,25 @@ function parseFunctions(description: string): string[] {
   return functions;
 }
 
-type ProductViewerId = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13;
+// ── DB ID → Viewer ID mappings ────────────────────────────────────────────
+// To add a new product: just add one line here. No type changes needed.
 
-const PRODUCT_FRAME_CONFIG: Record<ProductViewerId, { angles: number[] }> = {
-  1:  { angles: Array.from({ length: 24 }, (_, i) => i * 15) },
-  2:  { angles: Array.from({ length: 24 }, (_, i) => i * 15) },
-  3:  { angles: Array.from({ length: 12 }, (_, i) => i * 15) },
-  4:  { angles: Array.from({ length: 24 }, (_, i) => i * 15) },
-  5:  { angles: Array.from({ length: 24 }, (_, i) => i * 15) },
-  6:  { angles: Array.from({ length: 24 }, (_, i) => i * 15) },
-  7:  { angles: Array.from({ length: 12 }, (_, i) => i * 15) },
-  8:  { angles: Array.from({ length: 24 }, (_, i) => i * 15) },
-  9:  { angles: Array.from({ length: 24 }, (_, i) => i * 15) },
-  10: { angles: Array.from({ length: 24 }, (_, i) => i * 15) },
-  11: { angles: Array.from({ length: 24 }, (_, i) => i * 15) },
-  12: { angles: Array.from({ length: 24 }, (_, i) => i * 15) },
-  13: { angles: Array.from({ length: 12 }, (_, i) => i * 15) },
+// ICU Beds: DB ID → viewer ID (used by ICUBedShowcase)
+const ICU_DB_TO_VIEWER: Record<number, number> = {
+  31: 1,  32: 2,  33: 3,  34: 4,  35: 5,
+  36: 6,  37: 7,  38: 8,  39: 9,  40: 10,
+  41: 11, 42: 12, 43: 13, 44: 14, 45: 15,
+  46: 16, 47: 17, 48: 18, 49: 19, 50: 20,
 };
 
-const InlineViewer360: React.FC<{ productId: ProductViewerId; productName: string }> = ({ productId, productName }) => {
-  const { angles: ANGLES } = PRODUCT_FRAME_CONFIG[productId];
+// ── Inline 360° Viewer ───────────────────────────────────────────────────
+function getInlineAngles(viewerId: number): number[] {
+  if (viewerId in PRODUCT_FRAME_CONFIG) return PRODUCT_FRAME_CONFIG[viewerId].angles;
+  return Array.from({ length: 24 }, (_, i) => i * 15);
+}
+
+const InlineViewer360: React.FC<{ productId: number; productName: string }> = ({ productId, productName }) => {
+  const ANGLES = getInlineAngles(productId);
   const TOTAL_FRAMES = ANGLES.length;
 
   const [currentFrame, setCurrentFrame] = useState(0);
@@ -86,10 +86,7 @@ const InlineViewer360: React.FC<{ productId: ProductViewerId; productName: strin
   const dragStartFrame = useRef<number>(0);
   const autoSpinRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
-  const getImagePath = (angle: number) => {
-    const deg = String(angle).padStart(3, '0');
-    return `/assets/360/Products-${productId}-${deg}.jpg`;
-  };
+  const getImagePath = (angle: number) => `/assets/360/Products-${productId}-${String(angle).padStart(3, '0')}.jpg`;
 
   useEffect(() => {
     setLoadedCount(0); setAllLoaded(false); setCurrentFrame(0);
@@ -215,7 +212,7 @@ const MessageForm: React.FC<{ productName: string }> = ({ productName }) => {
             className="w-full flex items-center justify-center gap-2 py-3 bg-teal-500 hover:bg-teal-600 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-black rounded-xl transition-all">
             {status === 'sending' ? (<span className="flex items-center gap-2"><svg className="animate-spin w-4 h-4" viewBox="0 0 24 24" fill="none"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" /><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z" /></svg>Sending...</span>) : (<><Send className="w-4 h-4" /> Send Message</>)}
           </button>
-          <p className="text-xs text-slate-400 text-center">Sends to <span className="font-bold text-slate-500">info@pranayuv.com</span></p>
+          <p className="text-xs text-slate-400 text-center">Sends to <span className="font-bold text-slate-500">sales@pranayuv.com</span></p>
         </div>
       )}
     </div>
@@ -271,22 +268,8 @@ const ProductDetail: React.FC = () => {
   const specs = parseSpecs(product.description || '');
   const functions = parseFunctions(product.description || '');
 
-  // ── Map DB id to viewer id — add new products here ──
-  const viewerProductId: ProductViewerId | undefined =
-    product.id === 31 ? 1 :
-    product.id === 32 ? 2 :
-    product.id === 33 ? 3 :
-    product.id === 34 ? 4 :
-    product.id === 35 ? 5 :
-    product.id === 36 ? 6 :
-    product.id === 37 ? 7 :
-    product.id === 38 ? 8 :
-    product.id === 39 ? 9 :
-    product.id === 40 ? 10 :
-    product.id === 41 ? 11 :
-    product.id === 42 ? 12 :
-    product.id === 43 ? 13 :
-    undefined;
+  const icuViewerId = ICU_DB_TO_VIEWER[product.id];
+  const inlineViewerId = icuViewerId;
 
   return (
     <div className="min-h-screen bg-slate-50 pt-24">
@@ -305,8 +288,8 @@ const ProductDetail: React.FC = () => {
         <div className="grid lg:grid-cols-2 gap-12 mb-16">
           <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5 }}>
             <div className="relative bg-white rounded-3xl overflow-hidden shadow-lg border border-slate-100 aspect-square">
-              {viewerProductId ? (
-                <InlineViewer360 productId={viewerProductId} productName={product.name} />
+              {inlineViewerId !== undefined ? (
+                <InlineViewer360 productId={inlineViewerId} productName={product.name} />
               ) : (
                 <>
                   {product.imageUrl ? (
@@ -345,35 +328,21 @@ const ProductDetail: React.FC = () => {
               </div>
             )}
             <div className="flex gap-3">
-              <button className="flex-1 flex items-center justify-center gap-2 py-3.5 bg-green-500 hover:bg-green-600 text-white font-black rounded-2xl transition-all shadow-lg shadow-green-500/20 hover:-translate-y-0.5"><MessageCircle className="w-5 h-5" /> Message to Order</button>
-              <button className="flex-1 flex items-center justify-center gap-2 py-3.5 border-2 border-slate-200 hover:border-blue-300 text-slate-700 hover:text-teal-500 font-bold rounded-2xl transition-all hover:bg-teal-50"><Mail className="w-5 h-5" /> Email for Quote</button>
+              <a href={`https://wa.me/919676448550?text=${encodeURIComponent(`Hi, I'm interested in ${product.name}. Please share more details and pricing.`)}`} target="_blank" rel="noopener noreferrer" className="flex-1 flex items-center justify-center gap-2 py-3.5 bg-green-500 hover:bg-green-600 text-white font-black rounded-2xl transition-all shadow-lg shadow-green-500/20 hover:-translate-y-0.5"><MessageCircle className="w-5 h-5" /> Message to Order</a>
+              <a href={`mailto:sales@pranayuv.com?subject=Quotation Request: ${product.name}&body=Hi, I would like to get a quotation for ${product.name}. Please share the pricing details.`} className="flex-1 flex items-center justify-center gap-2 py-3.5 border-2 border-slate-200 hover:border-teal-300 text-slate-700 hover:text-teal-500 font-bold rounded-2xl transition-all hover:bg-teal-50"><Mail className="w-5 h-5" /> Email for Quote</a>
             </div>
             <MessageForm productName={product.name} />
           </motion.div>
         </div>
 
-        {product.category && ['ICU Beds', 'Hospital Beds'].includes(product.category) && (
-          <ICUBedShowcase
-            description={product.description || ''}
-            productName={product.name}
-            productId={
-              product.id === 31 ? 1 :
-              product.id === 32 ? 2 :
-              product.id === 33 ? 3 :
-              product.id === 34 ? 4 :
-              product.id === 35 ? 5 :
-              product.id === 36 ? 6 :
-              product.id === 37 ? 7 :
-              product.id === 38 ? 8 :
-              product.id === 39 ? 9 :
-              product.id === 40 ? 10 :
-              product.id === 41 ? 11 :
-              product.id === 42 ? 12 :
-              product.id === 43 ? 13 :
-              undefined}
-          />
+        {/* ICU Beds showcase with motion animations + 360° */}
+        {product.category && ['ICU Beds', 'Hospital Beds'].includes(product.category) && icuViewerId !== undefined && (
+          <ICUBedShowcase description={product.description || ''} productName={product.name} productId={icuViewerId} />
         )}
-        {product.category === 'Attendant Beds' && (<AttendantBedShowcase description={product.description || ''} productName={product.name} />)}
+
+        {product.category === 'Attendant Beds' && (
+          <AttendantBedShowcase description={product.description || ''} productName={product.name} />
+        )}
 
         <div className="mb-16">
           <h2 className="text-2xl font-black text-slate-900 mb-6">Technical Details</h2>

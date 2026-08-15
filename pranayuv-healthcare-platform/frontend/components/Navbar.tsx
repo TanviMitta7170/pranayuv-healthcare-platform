@@ -211,7 +211,7 @@ const Navbar: React.FC = () => {
           <div className="hidden lg:flex items-center space-x-4">
             {user ? (
               <div className="flex items-center gap-3">
-                {user.role === 'ADMIN' && (
+                {user.role === 'ROLE_ADMIN' && (
                   <button onClick={() => setAdminOpen(true)} className="p-2.5 bg-teal-600 text-white hover:bg-teal-700 rounded-xl transition-all" title="Admin Panel">
                     <Settings className="w-5 h-5" />
                   </button>
@@ -286,7 +286,7 @@ const Navbar: React.FC = () => {
                 </div>
               ) : (
                 <div className="pt-4 flex flex-col gap-3">
-                  {user.role === 'ADMIN' && (
+                  {user.role === 'ROLE_ADMIN' && (
                     <button onClick={() => { setAdminOpen(true); setIsOpen(false); }} className="w-full py-4 text-center font-bold text-white bg-teal-600 rounded-2xl hover:bg-teal-700 transition-all">Admin Dashboard</button>
                   )}
                   <button onClick={() => { handleLogout(); setIsOpen(false); }} className="w-full py-4 text-center font-bold text-white bg-slate-900 rounded-2xl hover:bg-slate-800 transition-all">Logout</button>

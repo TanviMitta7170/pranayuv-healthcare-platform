@@ -181,13 +181,13 @@ Message: ${form.message}
               <textarea placeholder="Tell us more about your requirements (optional)" value={form.message} onChange={e => setForm({ ...form, message: e.target.value })} rows={3}
                 className="w-full px-4 py-3 border-2 border-slate-200 rounded-xl focus:border-blue-500 focus:outline-none text-sm resize-none" />
 
-              {status === 'error' && <p className="text-red-500 text-xs font-bold">Something went wrong. Please try again or email info@pranayuv.com</p>}
+              {status === 'error' && <p className="text-red-500 text-xs font-bold">Something went wrong. Please try again or email sales@pranayuv.com</p>}
 
               <button onClick={handleSubmit} disabled={status === 'sending' || !form.firstName || !form.email || !form.phone || !form.consultationType}
                 className="w-full flex items-center justify-center gap-2 py-4 bg-blue-600 hover:bg-blue-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-black rounded-2xl transition-all shadow-lg shadow-blue-600/20">
                 {status === 'sending' ? 'Booking...' : <><Send className="w-4 h-4" /> Book Consultation</>}
               </button>
-              <p className="text-xs text-slate-400 text-center">We'll confirm your appointment via email at <span className="font-bold text-slate-500">info@pranayuv.com</span></p>
+              <p className="text-xs text-slate-400 text-center">We'll confirm your appointment via email at <span className="font-bold text-slate-500">sales@pranayuv.com</span></p>
             </motion.div>
           )}
         </div>

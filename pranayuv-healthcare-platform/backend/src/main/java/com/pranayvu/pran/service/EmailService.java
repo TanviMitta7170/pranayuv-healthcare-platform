@@ -12,7 +12,7 @@ public class EmailService {
     @Autowired
     private JavaMailSender mailSender;
 
-    @Value("${app.mail.to:info@pranayuv.com}")
+    @Value("${app.mail.to:sales@pranayuv.com}")
     private String mailTo;
 
     @Value("${spring.mail.username}")

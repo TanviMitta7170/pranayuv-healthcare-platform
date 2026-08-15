@@ -15,7 +15,6 @@ import com.pranayvu.pran.service.CareerService;
 
 @RestController
 @RequestMapping("/api/career")
-@CrossOrigin(origins = "${app.cors.allowed-origins:http://localhost:5173}")
 public class CareerController {
 
     @Autowired

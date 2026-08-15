@@ -66,7 +66,7 @@ const Footer: React.FC = () => {
             <ul className="space-y-4 text-sm">
               <li className="flex items-center gap-3">
                 <Mail className="w-5 h-5 text-teal-400 flex-shrink-0" />
-                <a href="mailto:info@pranayuv.com" className="hover:text-teal-400 transition-colors">info@pranayuv.com</a>
+                <a href="mailto:sales@pranayuv.com" className="hover:text-teal-400 transition-colors">sales@pranayuv.com</a>
               </li>
               <li className="flex items-center gap-3">
                 <Phone className="w-5 h-5 text-teal-400 flex-shrink-0" />

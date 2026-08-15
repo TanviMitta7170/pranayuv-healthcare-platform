@@ -13,7 +13,6 @@ import com.pranayvu.pran.service.HomeService;
 
 @RestController
 @RequestMapping("/api/home")
-@CrossOrigin(origins = "${app.cors.allowed-origins:http://localhost:5173}")
 public class HomeContentController {
 
     @Autowired

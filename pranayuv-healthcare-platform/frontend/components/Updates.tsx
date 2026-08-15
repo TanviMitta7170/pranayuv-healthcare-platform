@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Award, Calendar } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { Calendar, ArrowRight } from 'lucide-react';
 
 export const blogPosts = [
   {
@@ -10,59 +10,90 @@ export const blogPosts = [
     excerpt: 'Padma Shri awardee Chintakindi Mallesham visited our University. He appreciated our identification of societal problems and innovative approach to solving real-world challenges.',
     author: 'University Team',
     date: '2024-04-15',
+    displayDate: 'Apr 15, 2024',
     readTime: '2 min read',
     category: 'Distinguished Visits',
-    image: 'https://via.placeholder.com/600x400?text=Padma+Shri+Visit',
+    image: '/assets/Latest%20updates/blog1.jpg',
     featured: true,
-    videoUrl: null,
+    videoUrl: null
   },
   {
     id: 2,
-    title: 'Dr. B. Koteswara Rao - General Surgeon visited our facility',
-    excerpt: 'Dr. B. Koteswara Rao - General Surgeon and distinguished medical professionals visited our facility. They appreciated our work and provided valuable feedback for healthcare innovations.',
+    title: 'Dr. B. Koteswara Rao – General Surgeon visited our facility',
+    excerpt: 'Dr. B. Koteswara Rao – General Surgeon and distinguished medical professionals visited our facility. They appreciated our work and provided valuable feedback for healthcare innovations.',
     author: 'Medical Team',
     date: '2024-04-28',
+    displayDate: 'Apr 28, 2024',
     readTime: '2 min read',
     category: 'Distinguished Visits',
-    image: 'https://via.placeholder.com/600x400?text=Medical+Professionals',
+    image: '/assets/Latest%20updates/blog2.jpg',
     featured: true,
-    videoUrl: null,
+    videoUrl: null
   },
   {
     id: 3,
-    title: 'Sri Yendamuri Veerendranath visited our creative innovation lab',
-    excerpt: 'Sri Yendamuri Veerendranath, renowned Writer and Director from Hyderabad, visited our creative innovation lab and appreciated our interdisciplinary approach.',
-    author: 'Creative Team',
-    date: '2024-05-16',
+    title: 'KCP Cements Quality HoDs and E&I HoDs visited our research facilities',
+    excerpt: 'KCP Cements Quality HoDs Bhava Narayana, V Srinivasa Rao, and E&I HoDs Vara Prasad and K Rama Koteswara Rao visited our research facilities and appreciated our interdisciplinary innovations.',
+    author: 'Research Team',
+    date: '2024-04-26',
+    displayDate: 'Apr 26, 2024',
     readTime: '2 min read',
     category: 'Distinguished Visits',
-    image: 'https://via.placeholder.com/600x400?text=Creative+Lab',
+    image: '/assets/Latest%20updates/blog3.jpg',
     featured: false,
-    videoUrl: null,
+    videoUrl: null
   },
   {
     id: 4,
-    title: "Hon'ble Minister Sri Kondapalli Srinivas visited our entrepreneurship center",
-    excerpt: "Sri Kondapalli Srinivas, Hon'ble Minister of MSME, SERP, NRI Empowerment, visited our entrepreneurship center and lauded our efforts in fostering innovation.",
-    author: 'Government Relations',
-    date: '2024-09-16',
+    title: 'Dr. P. V. Radha Devi, Outstanding Scientist and Director ADRIN, Dept. of Space visited',
+    excerpt: 'Dr. P. V. Radha Devi, Outstanding Scientist and Director of ADRIN, Department of Space, Hyderabad visited our facility and shared insights on space technology and healthcare innovation.',
+    author: 'Science Team',
+    date: '2024-05-03',
+    displayDate: 'May 03, 2024',
     readTime: '2 min read',
-    category: 'Achievements',
-    image: 'https://via.placeholder.com/600x400?text=Minister+Visit',
+    category: 'Distinguished Visits',
+    image: '/assets/Latest%20updates/blog4.jpg',
     featured: false,
-    videoUrl: null,
+    videoUrl: null
   },
   {
     id: 5,
+    title: 'Sri Yandamuri Veerendranath visited our creative innovation lab',
+    excerpt: 'Sri Yandamuri Veerendranath, renowned Writer and Director from Hyderabad, visited our creative innovation lab and appreciated our interdisciplinary approach to problem-solving.',
+    author: 'Creative Team',
+    date: '2024-05-16',
+    displayDate: 'May 16, 2024',
+    readTime: '2 min read',
+    category: 'Distinguished Visits',
+    image: '/assets/Latest%20updates/blog5.jpg',
+    featured: false,
+    videoUrl: null
+  },
+  {
+    id: 6,
+    title: "Sri Kondapalli Srinivas, Hon'ble Minister of MSME visited our entrepreneurship center",
+    excerpt: "Sri Kondapalli Srinivas, Hon'ble Minister of MSME, SERP, NRI Empowerment and Relations, Govt. of A.P., visited our entrepreneurship center and lauded our efforts in fostering innovation.",
+    author: 'Government Relations',
+    date: '2024-09-16',
+    displayDate: 'Sep 16, 2024',
+    readTime: '2 min read',
+    category: 'Achievements',
+    image: '/assets/Latest%20updates/blog6.jpg',
+    featured: false,
+    videoUrl: null
+  },
+  {
+    id: 7,
     title: 'Our university was featured on ETV Yuva',
-    excerpt: 'Our university was featured on ETV Yuva, showcasing our innovative projects and student achievements to a broader audience.',
+    excerpt: 'Our university was featured on ETV Yuva, showcasing our innovative projects and student achievements to a broader audience across Andhra Pradesh and Telangana.',
     author: 'Media Relations',
     date: '2024-01-01',
+    displayDate: 'Jan 01, 2024',
     readTime: '2 min read',
     category: 'Media Coverage',
-    image: 'https://via.placeholder.com/600x400?text=ETV+Yuva',
+    image: '/assets/Latest%20updates/blog7.jpg',
     featured: false,
-    videoUrl: "https://www.youtube.com/watch?v=e9LKjmj4guk",
+    videoUrl: 'https://www.youtube.com/watch?v=e9LKjmj4guk'
   },
 ];
 
@@ -70,76 +101,51 @@ const Updates: React.FC = () => {
   const preview = blogPosts.slice(0, 2);
 
   return (
-    <section id="updates" className="py-24 bg-slate-50">
+    <section className="py-20 bg-slate-50">
       <div className="max-w-7xl mx-auto px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="text-center mb-12"
-        >
-          <h3 className="text-4xl lg:text-5xl font-bold text-teal-400 mb-3">Latest Updates</h3>
-          <div className="w-16 h-1 bg-teal-400 mx-auto mb-4 rounded-full" />
-          <p className="text-slate-500 text-base">Stay informed with our recent activities and achievements</p>
-        </motion.div>
+        <div className="flex items-center justify-between mb-12">
+          <div>
+            <span className="inline-block px-4 py-1.5 bg-teal-100 text-teal-600 text-sm font-bold rounded-full uppercase tracking-widest mb-3">
+              Latest Updates
+            </span>
+            <h2 className="text-4xl md:text-5xl font-bold text-slate-900">News & Highlights</h2>
+            <p className="text-slate-500 text-lg mt-3">Distinguished visits and achievements at Pranayuv</p>
+          </div>
+          <Link to="/updates" className="hidden md:flex items-center gap-2 px-6 py-3 bg-teal-500 hover:bg-teal-600 text-white font-bold rounded-2xl transition-all hover:-translate-y-0.5 shadow-lg shadow-teal-500/20">
+            View All <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
 
-        <div className="grid md:grid-cols-2 gap-8 mb-12">
-          {preview.map((item, idx) => (
-            <motion.article
-              key={item.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: idx * 0.1 }}
-              viewport={{ once: true }}
-              className="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group border border-slate-100"
-            >
-              <div className="aspect-video overflow-hidden">
+        <div className="grid md:grid-cols-2 gap-8">
+          {preview.map((item, index) => (
+            <motion.article key={item.id} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }} transition={{ duration: 0.5, delay: index * 0.1 }} whileHover={{ y: -6 }}
+              className="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl border border-slate-100 transition-all group">
+              <div className="h-56 overflow-hidden bg-slate-100">
                 <img
                   src={item.image}
                   alt={item.title}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  onError={(e) => { (e.target as HTMLImageElement).src = '/assets/Latest%20updates/blog1.jpg'; }}
                 />
               </div>
               <div className="p-6">
-                <div className="flex items-center gap-3 mb-3 text-xs text-slate-500">
-                  <span className="px-2 py-1 bg-teal-50 text-teal-500 rounded-full font-semibold">
-                    {item.category}
-                  </span>
-                  <span className="flex items-center gap-1">
-                    <Calendar className="w-3 h-3" />
-                    {new Date(item.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+                <div className="flex items-center gap-3 mb-3">
+                  <span className="text-xs font-bold px-3 py-1 bg-teal-50 text-teal-600 rounded-full">{item.category}</span>
+                  <span className="flex items-center gap-1 text-xs text-slate-400">
+                    <Calendar className="w-3 h-3" />{item.displayDate}
                   </span>
                 </div>
-                <div className="flex items-start gap-2 mb-3">
-                  <div className="w-7 h-7 bg-teal-50 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
-                    <Award className="w-3.5 h-3.5 text-teal-400" />
-                  </div>
-                  <h4 className="text-base font-bold text-slate-900 group-hover:text-teal-500 transition-colors leading-tight">
-                    {item.title}
-                  </h4>
-                </div>
-                <p className="text-slate-500 text-sm leading-relaxed mb-4 line-clamp-2">
-                  {item.excerpt}
-                </p>
-                <Link
-                  to="/updates"
-                  className="inline-flex items-center gap-1.5 text-sm font-bold text-teal-500 hover:gap-2.5 transition-all"
-                >
-                  Read More <ArrowRight className="w-4 h-4" />
-                </Link>
+                <h3 className="font-bold text-slate-900 text-lg leading-snug mb-2 group-hover:text-teal-500 transition-colors line-clamp-2">{item.title}</h3>
+                <p className="text-slate-500 text-sm leading-relaxed line-clamp-3">{item.excerpt}</p>
               </div>
             </motion.article>
           ))}
         </div>
 
-        {/* View All Button */}
-        <div className="text-center">
-          <Link
-            to="/updates"
-            className="inline-flex items-center gap-2 px-8 py-4 bg-teal-500 hover:bg-teal-600 text-white font-bold rounded-2xl shadow-lg shadow-teal-500/25 hover:-translate-y-0.5 transition-all"
-          >
-            View All Updates <ArrowRight className="w-5 h-5" />
+        <div className="mt-8 text-center md:hidden">
+          <Link to="/updates" className="inline-flex items-center gap-2 px-8 py-4 bg-teal-500 hover:bg-teal-600 text-white font-bold rounded-2xl transition-all">
+            View All Updates <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
       </div>

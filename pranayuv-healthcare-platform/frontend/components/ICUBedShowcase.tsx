@@ -21,15 +21,15 @@ interface BedFeature {
   available: boolean;
 }
 
-type ProductViewerId = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13;
-
 interface ICUBedShowcaseProps {
   description: string;
   productName: string;
-  productId?: ProductViewerId;
+  productId?: number;
 }
 
-const PRODUCT_FRAME_CONFIG: Record<ProductViewerId, { angles: number[] }> = {
+// ── Per-product frame config ──────────────────────────────────────────────
+// To add a new product: just add one line here. No type changes needed.
+const PRODUCT_FRAME_CONFIG: Record<number, { angles: number[] }> = {
   1:  { angles: Array.from({ length: 24 }, (_, i) => i * 15) },
   2:  { angles: Array.from({ length: 24 }, (_, i) => i * 15) },
   3:  { angles: Array.from({ length: 12 }, (_, i) => i * 15) },
@@ -43,15 +43,25 @@ const PRODUCT_FRAME_CONFIG: Record<ProductViewerId, { angles: number[] }> = {
   11: { angles: Array.from({ length: 24 }, (_, i) => i * 15) },
   12: { angles: Array.from({ length: 24 }, (_, i) => i * 15) },
   13: { angles: Array.from({ length: 12 }, (_, i) => i * 15) },
+  14: { angles: Array.from({ length: 24 }, (_, i) => i * 15) },
+  15: { angles: Array.from({ length: 24 }, (_, i) => i * 15) },
+  16: { angles: Array.from({ length: 24 }, (_, i) => i * 15) },
+  17: { angles: Array.from({ length: 24 }, (_, i) => i * 15) },
+  18: { angles: Array.from({ length: 24 }, (_, i) => i * 15) },
+  19: { angles: Array.from({ length: 24 }, (_, i) => i * 15) },
+  20: { angles: Array.from({ length: 24 }, (_, i) => i * 15) },
 };
 
+export { PRODUCT_FRAME_CONFIG };
+
 interface Viewer360Props {
-  productId: ProductViewerId;
+  productId: number;
   productName: string;
 }
 
 const Viewer360: React.FC<Viewer360Props> = ({ productId, productName }) => {
-  const { angles: ANGLES } = PRODUCT_FRAME_CONFIG[productId];
+  const config = PRODUCT_FRAME_CONFIG[productId];
+  const ANGLES = config?.angles ?? Array.from({ length: 24 }, (_, i) => i * 15);
   const TOTAL_FRAMES = ANGLES.length;
 
   const [currentFrame, setCurrentFrame] = useState(0);
@@ -88,30 +98,11 @@ const Viewer360: React.FC<Viewer360Props> = ({ productId, productName }) => {
     return () => { if (autoSpinRef.current) clearInterval(autoSpinRef.current); };
   }, [isAutoSpinning, allLoaded, isDragging, TOTAL_FRAMES]);
 
-  const handleMouseDown = useCallback((e: React.MouseEvent) => {
-    setIsDragging(true); setIsAutoSpinning(false);
-    dragStartX.current = e.clientX; dragStartFrame.current = currentFrame;
-  }, [currentFrame]);
-
-  const handleMouseMove = useCallback((e: React.MouseEvent) => {
-    if (!isDragging) return;
-    const newFrame = ((dragStartFrame.current - Math.round((e.clientX - dragStartX.current) / 12)) % TOTAL_FRAMES + TOTAL_FRAMES) % TOTAL_FRAMES;
-    setCurrentFrame(newFrame);
-  }, [isDragging, TOTAL_FRAMES]);
-
+  const handleMouseDown = useCallback((e: React.MouseEvent) => { setIsDragging(true); setIsAutoSpinning(false); dragStartX.current = e.clientX; dragStartFrame.current = currentFrame; }, [currentFrame]);
+  const handleMouseMove = useCallback((e: React.MouseEvent) => { if (!isDragging) return; setCurrentFrame(((dragStartFrame.current - Math.round((e.clientX - dragStartX.current) / 12)) % TOTAL_FRAMES + TOTAL_FRAMES) % TOTAL_FRAMES); }, [isDragging, TOTAL_FRAMES]);
   const handleMouseUp = useCallback(() => setIsDragging(false), []);
-
-  const handleTouchStart = useCallback((e: React.TouchEvent) => {
-    setIsDragging(true); setIsAutoSpinning(false);
-    dragStartX.current = e.touches[0].clientX; dragStartFrame.current = currentFrame;
-  }, [currentFrame]);
-
-  const handleTouchMove = useCallback((e: React.TouchEvent) => {
-    if (!isDragging) return;
-    const newFrame = ((dragStartFrame.current - Math.round((e.touches[0].clientX - dragStartX.current) / 12)) % TOTAL_FRAMES + TOTAL_FRAMES) % TOTAL_FRAMES;
-    setCurrentFrame(newFrame);
-  }, [isDragging, TOTAL_FRAMES]);
-
+  const handleTouchStart = useCallback((e: React.TouchEvent) => { setIsDragging(true); setIsAutoSpinning(false); dragStartX.current = e.touches[0].clientX; dragStartFrame.current = currentFrame; }, [currentFrame]);
+  const handleTouchMove = useCallback((e: React.TouchEvent) => { if (!isDragging) return; setCurrentFrame(((dragStartFrame.current - Math.round((e.touches[0].clientX - dragStartX.current) / 12)) % TOTAL_FRAMES + TOTAL_FRAMES) % TOTAL_FRAMES); }, [isDragging, TOTAL_FRAMES]);
   const handleTouchEnd = useCallback(() => setIsDragging(false), []);
 
   const progressPercent = (loadedCount / TOTAL_FRAMES) * 100;
@@ -209,14 +200,12 @@ const ICUBedShowcase: React.FC<ICUBedShowcaseProps> = ({ description, productNam
         {activeTab === 'motion' && hasMotion && <span className="bg-white/20 text-white text-xs font-bold px-3 py-1 rounded-full">{features.length} Functions</span>}
         {activeTab === '360' && <span className="bg-white/20 text-white text-xs font-bold px-3 py-1 rounded-full">360° View</span>}
       </div>
-
       {showTabs && (
         <div className="flex border-b border-slate-100 bg-slate-50">
           <button onClick={() => setActiveTab('motion')} className={`flex-1 py-3 text-sm font-bold transition-all ${activeTab === 'motion' ? 'text-teal-600 border-b-2 border-teal-500 bg-white' : 'text-slate-500 hover:text-slate-700'}`}>Flexibility in Motion</button>
           <button onClick={() => setActiveTab('360')} className={`flex-1 py-3 text-sm font-bold transition-all ${activeTab === '360' ? 'text-teal-600 border-b-2 border-teal-500 bg-white' : 'text-slate-500 hover:text-slate-700'}`}>360° View</button>
         </div>
       )}
-
       <AnimatePresence mode="wait">
         {activeTab === '360' && has360 && (
           <motion.div key="360" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }} className="min-h-[420px] flex flex-col">
@@ -238,9 +227,7 @@ const ICUBedShowcase: React.FC<ICUBedShowcaseProps> = ({ description, productNam
                   <button key={index} onClick={() => setActiveIndex(index)}
                     className={`w-full text-left px-5 py-4 flex items-center gap-3 transition-all hover:bg-teal-50 ${activeIndex === index ? 'bg-teal-50 border-l-4 border-teal-500' : 'border-l-4 border-transparent'}`}>
                     <span className="shrink-0">{feature.icon}</span>
-                    <div className="flex-1 min-w-0">
-                      <p className={`font-bold text-sm leading-snug ${activeIndex === index ? 'text-teal-600' : 'text-slate-800'}`}>{feature.title}</p>
-                    </div>
+                    <div className="flex-1 min-w-0"><p className={`font-bold text-sm leading-snug ${activeIndex === index ? 'text-teal-600' : 'text-slate-800'}`}>{feature.title}</p></div>
                     {activeIndex === index && <ChevronRight className="w-4 h-4 text-teal-500 shrink-0" />}
                   </button>
                 ))}
@@ -262,9 +249,7 @@ const ICUBedShowcase: React.FC<ICUBedShowcaseProps> = ({ description, productNam
                   </div>
                   <p className="text-slate-600 text-sm leading-relaxed">{active?.description}</p>
                   <div className="flex items-center gap-2 mt-4">
-                    {features.map((_, i) => (
-                      <button key={i} onClick={() => setActiveIndex(i)} className={`h-1.5 rounded-full transition-all ${i === activeIndex ? 'w-6 bg-teal-500' : 'w-1.5 bg-slate-200'}`} />
-                    ))}
+                    {features.map((_, i) => (<button key={i} onClick={() => setActiveIndex(i)} className={`h-1.5 rounded-full transition-all ${i === activeIndex ? 'w-6 bg-teal-500' : 'w-1.5 bg-slate-200'}`} />))}
                     <span className="text-xs text-slate-400 ml-auto font-semibold">{activeIndex + 1} / {features.length}</span>
                   </div>
                 </motion.div>

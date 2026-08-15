@@ -1,4 +1,3 @@
-
 import { Product, NewsUpdate, User, HomeContent, AboutUs, CompanyLocation, JobApplication, ContactMessage, AuthResponse, CurrentUser } from '../types';
 
 const BASE_URL = '/api';
@@ -62,13 +61,17 @@ const secureFetch = async (url: string, options: RequestInit = {}) => {
 export const apiService = {
   // Auth API
   async login(user: User): Promise<AuthResponse> {
-    const response = await secureFetch(`${BASE_URL}/auth/login`, {
+    // Use plain fetch (not secureFetch) — login must NOT send a stale Authorization header
+    const response = await fetch(`${BASE_URL}/auth/login`, {
       method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(user),
     });
     const json = await response.json();
     if (!response.ok) throw new Error(json?.message || 'Login failed');
-    // store tokens
+    // Clear any stale tokens before storing new ones
+    localStorage.removeItem('accessToken');
+    localStorage.removeItem('refreshToken');
     if (json.accessToken) localStorage.setItem('accessToken', json.accessToken);
     if (json.refreshToken) localStorage.setItem('refreshToken', json.refreshToken);
     return json as AuthResponse;
@@ -133,6 +136,23 @@ export const apiService = {
     return response.ok ? await response.json() : await response.text();
   },
 
+  async updateProduct(id: number, product: Partial<Product>): Promise<any> {
+    const response = await secureFetch(`${BASE_URL}/products/${id}`, {
+      method: 'PUT',
+      body: JSON.stringify(product),
+    });
+    if (!response.ok) throw new Error(`Failed to update product: ${response.status}`);
+    return response.json();
+  },
+
+  async deleteProduct(id: number): Promise<any> {
+    const response = await secureFetch(`${BASE_URL}/products/${id}`, {
+      method: 'DELETE',
+    });
+    if (!response.ok) throw new Error(`Failed to delete product: ${response.status}`);
+    return response.json();
+  },
+
   // About API
   async getAbout(): Promise<AboutUs[]> {
     const response = await secureFetch(`${BASE_URL}/about`);
@@ -173,6 +193,10 @@ export const apiService = {
       method: 'POST',
       body: JSON.stringify(contact),
     });
+    if (!response.ok) {
+      const errorText = await response.text().catch(() => 'Unknown error');
+      throw new Error(`Server error ${response.status}: ${errorText}`);
+    }
     const json = await response.json();
     return json?.message || '';
   },

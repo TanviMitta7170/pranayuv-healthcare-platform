@@ -13,7 +13,6 @@ import com.pranayvu.pran.service.CompanyLocationService;
 
 @RestController
 @RequestMapping("/api/about")
-@CrossOrigin(origins = "${app.cors.allowed-origins:http://localhost:5173}")
 public class AboutController {
 
     private final AboutService aboutService;

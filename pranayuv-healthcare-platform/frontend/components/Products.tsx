@@ -108,7 +108,7 @@ const Products: React.FC = () => {
                       Message to Order
                     </a>
                     <a
-                      href={`mailto:info@pranayuv.com?subject=Quotation: ${product.name}`}
+                      href={`mailto:sales@pranayuv.com?subject=Quotation: ${product.name}`}
                       onClick={e => e.stopPropagation()}
                       className="py-2.5 px-4 border-2 border-slate-200 hover:border-teal-300 text-slate-600 hover:text-teal-500 rounded-xl font-bold text-sm flex items-center justify-center transition-all hover:bg-teal-50"
                     >

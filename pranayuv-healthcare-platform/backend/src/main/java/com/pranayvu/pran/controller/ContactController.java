@@ -16,7 +16,6 @@ import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/contact")
-@CrossOrigin(origins = "${app.cors.allowed-origins:http://localhost:5173}")
 public class ContactController {
 
     @Autowired

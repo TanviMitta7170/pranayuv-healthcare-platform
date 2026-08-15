@@ -188,7 +188,7 @@ const About: React.FC = () => {
             </p>
           </motion.div>
 
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="grid md:grid-cols-2 lg:grid-cols-5 gap-6">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {values.map((value, index) => (
               <motion.div
                 key={index}
@@ -247,32 +247,6 @@ const About: React.FC = () => {
         </div>
       </section>
 
-      {/* Team */}
-      <section className="py-20 bg-slate-900/40">
-        <div className="max-w-7xl mx-auto px-6">
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="text-center mb-14">
-            <h2 className="text-4xl md:text-5xl font-bold">Meet Our Leaders</h2>
-            <p className="mt-4 text-slate-300 text-lg max-w-2xl mx-auto">
-              Visionaries combining medical expertise with technological innovation.
-            </p>
-          </motion.div>
-
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="flex gap-6 overflow-x-auto pb-4">
-            {team.map((member) => (
-              <motion.div key={member.name} variants={fadeUp} whileHover={{ y: -8 }} className="rounded-3xl overflow-hidden bg-slate-900/70 border border-white/10 flex-shrink-0 w-56">
-                <div className="h-56 w-56 bg-gradient-to-br from-slate-800 to-slate-900">
-                  <img src={member.image} alt={member.name} className="w-full h-full object-cover" />
-                </div>
-                <div className="p-6 text-center">
-                  <h3 className="text-lg font-semibold">{member.name}</h3>
-                  <p className="text-cyan-300 text-sm font-medium mt-1">{member.role}</p>
-                  <p className="text-slate-300 text-sm mt-3">{member.bio}</p>
-                </div>
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
-      </section>
     </div>
   );
 };

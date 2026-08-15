@@ -48,7 +48,7 @@ const Contact: React.FC = () => {
       city: 'Vijayawada',
       country: 'India',
       address: 'Room 220, EEE Dept, VR SIDDHARTHA ENGINEERING COLLEGE, KANURU, VIJAYAWADA 520007',
-      email: 'info@pranayuv.com',
+      email: 'sale@pranayuv.com',
       hours: 'Mon-Fri: 9AM-6PM IST',
       isHeadquarters: true
     }
@@ -58,10 +58,10 @@ const Contact: React.FC = () => {
     {
       icon: Mail,
       title: 'Email Us',
-      value: 'info@pranayuv.com',
+      value: 'sales@pranayuv.com',
       description: 'For general inquiries',
       color: 'from-teal-400 to-cyan-500',
-      href: 'mailto:info@pranayuv.com'
+      href: 'mailto:sales@pranayuv.com'
     },
     {
       icon: Phone,
@@ -82,10 +82,10 @@ const Contact: React.FC = () => {
     {
       icon: Globe,
       title: 'Social Media',
-      value: '@pranayuv',
+      value: '@team_pranayuv',
       description: 'Connect with us',
       color: 'from-pink-500 to-rose-500',
-      href: 'https://instagram.com/pranayuv'
+      href: 'https://www.instagram.com/team_pranayuv/'
     }
   ];
 
@@ -155,7 +155,7 @@ const Contact: React.FC = () => {
         </div>
       </section>
 
-      {/* Contact Form & Info */}
+      {/* Contact Form & info */}
       <section className="py-20 bg-slate-50">
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid lg:grid-cols-2 gap-12">
@@ -209,7 +209,7 @@ const Contact: React.FC = () => {
               </div>
             </motion.div>
 
-            {/* Contact Info */}
+            {/* Contact info */}
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp} className="space-y-8">
               <div className="bg-gradient-to-br from-teal-500 to-purple-600 p-10 rounded-3xl shadow-xl text-white">
                 <h3 className="text-3xl font-bold mb-6">Let's Connect</h3>
@@ -223,7 +223,7 @@ const Contact: React.FC = () => {
                     </div>
                     <div>
                       <div className="font-semibold mb-1">Email</div>
-                      <a href="mailto:info@pranayuv.com" className="text-teal-100 hover:text-white transition-colors">info@pranayuv.com</a>
+                      <a href="mailto:sales@pranayuv.com" className="text-teal-100 hover:text-white transition-colors">sales@pranayuv.com</a>
                     </div>
                   </div>
                   <div className="flex items-start gap-4">
@@ -316,7 +316,7 @@ const Contact: React.FC = () => {
                 <p className="text-slate-500 text-sm mb-4">{office.country}</p>
                 <div className="space-y-3 text-sm">
                   <p className="text-slate-600">{office.address}</p>
-                  <a href="mailto:info@pranayuv.com" className="text-teal-500 hover:underline">{office.email}</a>
+                  <a href="mailto:sales@pranayuv.com" className="text-teal-500 hover:underline">{office.email}</a>
                   <div className="pt-3 border-t border-slate-200">
                     <div className="flex items-center gap-2 text-slate-500">
                       <Clock className="w-4 h-4" />
