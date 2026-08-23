@@ -14,9 +14,11 @@ public class SecurityConfig {
     private final CustomAccessDeniedHandler accessDeniedHandler;
     private final CorsConfigurationSource corsConfigurationSource;
 
-    public SecurityConfig(JwtAuthenticationFilter jwtFilter,
-                          CustomAccessDeniedHandler accessDeniedHandler,
-                          CorsConfigurationSource corsConfigurationSource) {
+    public SecurityConfig(
+            JwtAuthenticationFilter jwtFilter,
+            CustomAccessDeniedHandler accessDeniedHandler,
+            CorsConfigurationSource corsConfigurationSource
+    ) {
         this.jwtFilter = jwtFilter;
         this.accessDeniedHandler = accessDeniedHandler;
         this.corsConfigurationSource = corsConfigurationSource;
@@ -26,8 +28,6 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 
         http
-            // CORS must be configured at the Spring Security level so that
-            // OPTIONS preflight requests are handled before security checks.
             .cors(cors -> cors.configurationSource(corsConfigurationSource))
             .csrf(csrf -> csrf.disable())
 
@@ -35,6 +35,7 @@ public class SecurityConfig {
 
                 /* ================= PUBLIC ================= */
                 .requestMatchers("/api/auth/**").permitAll()
+                .requestMatchers("/api/auth/logout").permitAll()
 
                 .requestMatchers("/api/products").permitAll()
                 .requestMatchers("/api/products/**").permitAll()

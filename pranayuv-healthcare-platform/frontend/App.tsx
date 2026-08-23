@@ -7,6 +7,7 @@ import ErrorBoundary from './components/ErrorBoundary';
 import LoadingSpinner from './components/LoadingSpinner';
 import ScrollToTop from './components/ScrollToTop';
 import PageLayout from './components/PageLayout';
+import EnquiryCartProvider from './components/EnquiryCart';
 
 // Lazy load pages for better performance
 const Home = lazy(() => import('./pages/Home'));
@@ -24,6 +25,7 @@ const ScheduleConsultation = lazy(() => import('./pages/ScheduleConsultation'));
 
 const App: React.FC = () => {
   return (
+    <EnquiryCartProvider>
     <Router>
       <div className="min-h-screen selection:bg-teal-100 selection:text-teal-600">
         <Navbar />
@@ -91,6 +93,7 @@ const App: React.FC = () => {
         `}</style>
       </div>
     </Router>
+    </EnquiryCartProvider>
   );
 };
 
